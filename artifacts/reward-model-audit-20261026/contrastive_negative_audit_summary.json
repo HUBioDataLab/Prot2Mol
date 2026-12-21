@@ -1,0 +1,102 @@
+{
+  "dataset": "current local raw random-assay training parquet only",
+  "epoch": 0,
+  "batch_size_assay_lists": 12,
+  "source_rows": 1569095,
+  "known_positive_definition": "Target-compound edge; any or all training measurements >6. No heldout labels. Endpoint types pooled as current target-only identity.",
+  "source_active_pairs": {
+    "any_measurement_gt6": 829613,
+    "all_measurements_gt6": 809992
+  },
+  "orders": {
+    "random": {
+      "batches": 12821,
+      "assay_query_rows": 153844,
+      "active_assay_query_rows": 119245,
+      "sampled_ligand_occurrences": 1141919,
+      "active_ligand_occurrences": 765154,
+      "unmasked_cross_assay_cells": 12533078,
+      "protein_to_molecule_negative_slots": 62265176,
+      "molecule_to_protein_negative_slots": 8400197,
+      "alias_query_pairs": 0,
+      "alias_unmasked_cells": 0,
+      "alias_unmasked_active_ligand_cells": 0,
+      "batches_with_alias_contradiction": 0,
+      "known_positives": {
+        "any_measurement_gt6": {
+          "unmasked_cells": 42890,
+          "query_rows_with_known_positive": 18202,
+          "active_query_rows_with_known_positive": 15035,
+          "protein_to_molecule_negative_slots": 243312,
+          "molecule_to_protein_negative_slots": 31851,
+          "active_ligands_with_known_positive_negative_target": 25424,
+          "batches_affected": 8358,
+          "matrix_cell_fraction": 0.003422144185171432,
+          "protein_to_molecule_negative_fraction": 0.003907673849665181,
+          "molecule_to_protein_negative_fraction": 0.00379169678996814,
+          "active_query_fraction": 0.12608495115099166,
+          "active_ligand_fraction": 0.033227298034121236
+        },
+        "all_measurements_gt6": {
+          "unmasked_cells": 35995,
+          "query_rows_with_known_positive": 15752,
+          "active_query_rows_with_known_positive": 13078,
+          "protein_to_molecule_negative_slots": 205855,
+          "molecule_to_protein_negative_slots": 26949,
+          "active_ligands_with_known_positive_negative_target": 22378,
+          "batches_affected": 7756,
+          "matrix_cell_fraction": 0.0028719999987233784,
+          "protein_to_molecule_negative_fraction": 0.0033061016321547054,
+          "molecule_to_protein_negative_fraction": 0.0032081390472152023,
+          "active_query_fraction": 0.1096733615665227,
+          "active_ligand_fraction": 0.029246400071096797
+        }
+      }
+    },
+    "length_bucket": {
+      "batches": 12821,
+      "assay_query_rows": 153844,
+      "active_assay_query_rows": 119245,
+      "sampled_ligand_occurrences": 1141919,
+      "active_ligand_occurrences": 765154,
+      "unmasked_cross_assay_cells": 12200532,
+      "protein_to_molecule_negative_slots": 61866835,
+      "molecule_to_protein_negative_slots": 8243395,
+      "alias_query_pairs": 2,
+      "alias_unmasked_cells": 18,
+      "alias_unmasked_active_ligand_cells": 1,
+      "batches_with_alias_contradiction": 1,
+      "known_positives": {
+        "any_measurement_gt6": {
+          "unmasked_cells": 115184,
+          "query_rows_with_known_positive": 30329,
+          "active_query_rows_with_known_positive": 25424,
+          "protein_to_molecule_negative_slots": 769211,
+          "molecule_to_protein_negative_slots": 91096,
+          "active_ligands_with_known_positive_negative_target": 61427,
+          "batches_affected": 9977,
+          "matrix_cell_fraction": 0.009440899790271441,
+          "protein_to_molecule_negative_fraction": 0.012433333626974775,
+          "molecule_to_protein_negative_fraction": 0.011050786720762502,
+          "active_query_fraction": 0.21320810096859408,
+          "active_ligand_fraction": 0.08028057097002694
+        },
+        "all_measurements_gt6": {
+          "unmasked_cells": 98091,
+          "query_rows_with_known_positive": 26477,
+          "active_query_rows_with_known_positive": 22413,
+          "protein_to_molecule_negative_slots": 667886,
+          "molecule_to_protein_negative_slots": 78745,
+          "active_ligands_with_known_positive_negative_target": 55816,
+          "batches_affected": 9487,
+          "matrix_cell_fraction": 0.008039895309483226,
+          "protein_to_molecule_negative_fraction": 0.010795541747044276,
+          "molecule_to_protein_negative_fraction": 0.00955249627125717,
+          "active_query_fraction": 0.18795756635498342,
+          "active_ligand_fraction": 0.07294740666584766
+        }
+      }
+    }
+  },
+  "elapsed_seconds": 50.104249715805054
+}

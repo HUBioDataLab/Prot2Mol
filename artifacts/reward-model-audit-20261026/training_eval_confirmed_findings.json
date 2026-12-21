@@ -1,0 +1,151 @@
+{
+  "scope": "Read-only local training/evaluation audit plus W&B config, summary and history review. Newer deployed model source not verified.",
+  "repository_edits": false,
+  "confirmed_findings": [
+    {
+      "id": "checkpoint_selection",
+      "kind": "scientific_selection_mismatch",
+      "evidence": [
+        "RewardModel/reward_model/training/trainer.py:1412-1414",
+        "RewardModel/reward_model/training/entry.py:382-388",
+        "training_eval_history_audit.json"
+      ],
+      "detail": "Finished runs restore minimum-loss checkpoint; killed runs report latest epoch. Baseline random max Spearman0.4870 is masked by restored summary0.3848; tri random max0.4870 is not a demonstrated ranking improvement."
+    },
+    {
+      "id": "init_seed",
+      "kind": "local_reproducibility_bug",
+      "evidence": [
+        "RewardModel/reward_model/training/entry.py:358-375"
+      ],
+      "detail": "Model constructed before Trainer sets seed. Fixed dummy encoder state and Trainer seed42 under ambient seed100 vs200 yields projection sums1.130432844 vs1.462720156, max weight difference0.624812007."
+    },
+    {
+      "id": "sampler_ablation",
+      "kind": "scientific_confound",
+      "evidence": [
+        "RewardModel/reward_model/training/entry.py:265-274",
+        "RewardModel/reward_model/training/data.py:840-861",
+        "RewardModel/configs/reward_train_fusion512_ranking_random_median.yaml:58",
+        "RewardModel/configs/reward_train_fusion512_median_harmonized.yaml:56"
+      ],
+      "detail": "Adding contrastive changes assay inclusion/sampling and classification-only rows. Live updates/epoch random1790 vs3206, scaffold1972 vs3506."
+    },
+    {
+      "id": "wandb_config_omissions",
+      "kind": "local_provenance_defect",
+      "evidence": [
+        "RewardModel/reward_model/training/trainer.py:1437-1458"
+      ],
+      "detail": "Custom encoder/projection LRs and sampler/diagnostic attributes absent from TrainingArguments.to_dict and observed W&B configs."
+    },
+    {
+      "id": "diagnostic_filter",
+      "kind": "local_observability_defect",
+      "evidence": [
+        "RewardModel/reward_model/training/trainer.py:1306-1315",
+        "RewardModel/reward_model/training/trainer.py:1322-1324"
+      ],
+      "detail": "Full-profile reporter drops train_eval, val2, gradient and protein-shuffle metrics; file fallback gated by ranking_score_diagnostics."
+    },
+    {
+      "id": "contrastive_unlabeled_inference",
+      "kind": "local_inference_bug",
+      "evidence": [
+        "RewardModel/reward_model/training/trainer.py:1023-1031",
+        "RewardModel/reward_model/model/core.py:840-844"
+      ],
+      "detail": "Protein-shuffle unlabeled forward lacks contrastive supervision and raises when contrastive loss enabled; reproduced by loss reviewer."
+    },
+    {
+      "id": "ddp_train_component_logging",
+      "kind": "local_observability_defect",
+      "evidence": [
+        "RewardModel/reward_model/training/trainer.py:598-740",
+        "RewardModel/reward_model/training/trainer.py:742-836"
+      ],
+      "detail": "Train component metrics accumulated/logged locally without global gather/reduction; current recent single-GPU applicability limited."
+    }
+  ],
+  "benchmark_findings": [
+    {
+      "id": "benchmark_name_scope",
+      "status": "confirmed",
+      "evidence": [
+        "RewardModel/benchmark_reward_model.py:51-65",
+        "RewardModel/benchmark_reward_model.py:1049-1065"
+      ],
+      "detail": "Script is hardware throughput/numerical-equivalence harness, not public scientific performance evaluator. Public benchmark YAMLs route standalone training using their own split files."
+    },
+    {
+      "id": "binary_not_affinity",
+      "status": "documented_in_config_current_data_unavailable",
+      "evidence": [
+        "RewardModel/configs/benchmark_bindingdb_cross.yaml:8-14",
+        "RewardModel/configs/benchmark_human_cross.yaml:8-14"
+      ],
+      "detail": "Documented synthetic pChEMBL7/5 encodes binary labels only. Affinity/ranking interpretation invalid; cross mlp ranking head has loss weight0 and remains untrained."
+    },
+    {
+      "id": "random_cross_not_split_only",
+      "status": "confirmed_config_and_live_wandb",
+      "evidence": [
+        "RewardModel/configs/benchmark_bindingdb_random.yaml:11-28",
+        "RewardModel/configs/benchmark_bindingdb_cross.yaml:29-47"
+      ],
+      "detail": "Random benchmark uses fusion128, contrastive0.25+BCE0.75; cross uses fusion512 MLP pureBCE. Split difficulty and model/objectives co-vary."
+    },
+    {
+      "id": "public_protocol_not_locked",
+      "status": "comparison_unverified",
+      "evidence": [
+        "RewardModel/configs/benchmark_bindingdb_cross.yaml:8",
+        "https://github.com/peizhenbai/DrugBAN/blob/main/main.py",
+        "https://aclanthology.org/2025.findings-emnlp.237.pdf"
+      ],
+      "detail": "Local documented mapping source_train/train,target_train/validation,target_test/test differs original DrugBAN DA branch: target_train is domain-adaptation training input and target_test serves both validation/test. Exact equivalence to FusionDTI splits is unverified; processed benchmark data/conversion manifests unavailable locally."
+    },
+    {
+      "id": "threshold_metric_protocol",
+      "status": "confirmed_difference_from_drugban_release",
+      "evidence": [
+        "RewardModel/reward_model/training/evaluation.py:450-473",
+        "https://github.com/peizhenbai/DrugBAN/blob/main/trainer.py"
+      ],
+      "detail": "Ours uses fixed0.5 for threshold metrics and omits AUPRC. DrugBAN release chooses threshold from test ROC-derived criterion; do not compare threshold metrics without harmonized protocol. Prefer validation-only threshold selection; no recommendation to copy test tuning."
+    },
+    {
+      "id": "pretraining_contamination",
+      "status": "not_established",
+      "detail": "Configs load foundation encoders. No available pretraining overlap audit or benchmark dataset manifests. Foundation sequence exposure alone is not proof of supervised affinity-label leakage; ChEMBL checkpoint use requires launch provenance verification."
+    }
+  ],
+  "validation": {
+    "command": "PYTHONDONTWRITEBYTECODE=1 WANDB_MODE=disabled HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 .venv/bin/python -m pytest -q -p no:cacheprovider RewardModel/tests/test_reward_model_trainer.py RewardModel/tests/test_reward_model_training_data.py RewardModel/tests/test_reward_model_benchmark.py",
+    "passed": 93,
+    "seconds": 5.51,
+    "environment": {
+      "torch": "2.13.0",
+      "transformers": "5.14.1",
+      "accelerate": "1.14.0"
+    },
+    "limitations": [
+      "CPU dummy encoders/offline; not deployed pinned environment",
+      "No expensive training or model downloads",
+      "No repo edits",
+      "Exact deployed newer mlp_contrastive implementation unavailable"
+    ],
+    "reproduced_probes": [
+      "late model initialization seed",
+      "TrainingArguments.to_dict custom-attribute omission"
+    ],
+    "sampler_measurement_from_data_reviewer": {
+      "uniform_mean_unique_targets_per_12": 11.883,
+      "bucket_mean_unique_targets_per_12": 10.941,
+      "batches": 12821,
+      "single_target_batches": 0,
+      "no_active_batches": 0,
+      "scope": "available raw random train, exact local epoch0 sampler and SELFormer token lengths"
+    }
+  }
+}

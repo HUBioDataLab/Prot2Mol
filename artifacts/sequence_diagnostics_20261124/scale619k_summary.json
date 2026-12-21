@@ -1,0 +1,22 @@
+{
+  "elapsed_seconds": 13.861722469329834,
+  "giant_component_frac": 0.940556832711258,
+  "giant_component_rows": 582611,
+  "in_tr_elig_assays": 24034,
+  "in_tr_rows": 582611,
+  "in_tr_unique_mols": 313231,
+  "in_tr_vs_in_va_scaffold_overlap": 0,
+  "in_tr_vs_in_va_smiles_overlap": 0,
+  "in_va_elig_assays": 1383,
+  "in_va_rows": 36821,
+  "in_va_unique_mols": 24595,
+  "n_components": 1608,
+  "total_train_assays": 47157,
+  "total_train_elig_assays": 25417,
+  "total_train_rows": 619432,
+  "total_train_unique_mols": 337826,
+  "train_vs_val_scaffold_overlap": 0,
+  "val_assays": 1084,
+  "val_rows": 39557,
+  "val_unique_mols": 30003
+}

@@ -1,0 +1,817 @@
+{
+  "individual": {
+    "8a_p1_p4_set": {
+      "family": "neural",
+      "in_va_rho": 0.1833,
+      "pointwise": true,
+      "val_sub": {
+        "gap_pair_acc": 0.64,
+        "global_auc": 0.6395,
+        "macro_spearman": 0.1818,
+        "weighted_spearman": 0.2036,
+        "within_assay_auc": 0.6132
+      }
+    },
+    "8b_p1_p2_p4_set": {
+      "family": "neural",
+      "in_va_rho": 0.2146,
+      "pointwise": true,
+      "val_sub": {
+        "gap_pair_acc": 0.6487,
+        "global_auc": 0.6778,
+        "macro_spearman": 0.1987,
+        "weighted_spearman": 0.2177,
+        "within_assay_auc": 0.6344
+      }
+    },
+    "8c_all4_pair": {
+      "family": "neural",
+      "in_va_rho": 0.2042,
+      "pointwise": true,
+      "val_sub": {
+        "gap_pair_acc": 0.65,
+        "global_auc": 0.6378,
+        "macro_spearman": 0.191,
+        "weighted_spearman": 0.21,
+        "within_assay_auc": 0.6263
+      }
+    },
+    "8c_all4_set": {
+      "family": "neural",
+      "in_va_rho": 0.2066,
+      "pointwise": false,
+      "val_sub": {
+        "gap_pair_acc": 0.6508,
+        "global_auc": 0.6371,
+        "macro_spearman": 0.1936,
+        "weighted_spearman": 0.2131,
+        "within_assay_auc": 0.6252
+      }
+    },
+    "8d_molformer_pair": {
+      "family": "neural",
+      "in_va_rho": 0.1877,
+      "pointwise": true,
+      "val_sub": {
+        "gap_pair_acc": 0.6199,
+        "global_auc": 0.6566,
+        "macro_spearman": 0.1966,
+        "weighted_spearman": 0.1909,
+        "within_assay_auc": 0.6239
+      }
+    },
+    "8d_molformer_set": {
+      "family": "neural",
+      "in_va_rho": 0.1884,
+      "pointwise": false,
+      "val_sub": {
+        "gap_pair_acc": 0.6195,
+        "global_auc": 0.6566,
+        "macro_spearman": 0.1964,
+        "weighted_spearman": 0.1901,
+        "within_assay_auc": 0.6231
+      }
+    },
+    "8e_selformer_mmp_pair": {
+      "family": "neural",
+      "in_va_rho": 0.1966,
+      "pointwise": true,
+      "val_sub": {
+        "gap_pair_acc": 0.618,
+        "global_auc": 0.6243,
+        "macro_spearman": 0.1989,
+        "weighted_spearman": 0.1753,
+        "within_assay_auc": 0.6266
+      }
+    },
+    "8e_selformer_mmp_set": {
+      "family": "neural",
+      "in_va_rho": 0.2214,
+      "pointwise": false,
+      "val_sub": {
+        "gap_pair_acc": 0.6475,
+        "global_auc": 0.626,
+        "macro_spearman": 0.2325,
+        "weighted_spearman": 0.2261,
+        "within_assay_auc": 0.6479
+      }
+    },
+    "8f_pairwise_mmp_pair": {
+      "family": "neural",
+      "in_va_rho": 0.2001,
+      "pointwise": true,
+      "val_sub": {
+        "gap_pair_acc": 0.6287,
+        "global_auc": 0.6594,
+        "macro_spearman": 0.1904,
+        "weighted_spearman": 0.1851,
+        "within_assay_auc": 0.6273
+      }
+    },
+    "8f_pairwise_mmp_set": {
+      "family": "neural",
+      "in_va_rho": 0.2053,
+      "pointwise": false,
+      "val_sub": {
+        "gap_pair_acc": 0.6363,
+        "global_auc": 0.662,
+        "macro_spearman": 0.2096,
+        "weighted_spearman": 0.201,
+        "within_assay_auc": 0.6368
+      }
+    },
+    "g1_cen": {
+      "family": "gbdt",
+      "in_va_rho": 0.1569,
+      "pointwise": true,
+      "val_sub": {
+        "gap_pair_acc": 0.6078,
+        "global_auc": 0.5881,
+        "macro_spearman": 0.1603,
+        "weighted_spearman": 0.1659,
+        "within_assay_auc": 0.5995
+      }
+    },
+    "g1_grnk": {
+      "family": "gbdt",
+      "in_va_rho": 0.1008,
+      "pointwise": true,
+      "val_sub": {
+        "gap_pair_acc": 0.5913,
+        "global_auc": 0.6267,
+        "macro_spearman": 0.1187,
+        "weighted_spearman": 0.1409,
+        "within_assay_auc": 0.5855
+      }
+    },
+    "g1_reg": {
+      "family": "gbdt",
+      "in_va_rho": 0.161,
+      "pointwise": true,
+      "val_sub": {
+        "gap_pair_acc": 0.6085,
+        "global_auc": 0.6952,
+        "macro_spearman": 0.1907,
+        "weighted_spearman": 0.1722,
+        "within_assay_auc": 0.6156
+      }
+    },
+    "g1_rnk": {
+      "family": "gbdt",
+      "in_va_rho": 0.1448,
+      "pointwise": true,
+      "val_sub": {
+        "gap_pair_acc": 0.6051,
+        "global_auc": 0.6217,
+        "macro_spearman": 0.1782,
+        "weighted_spearman": 0.1829,
+        "within_assay_auc": 0.6072
+      }
+    },
+    "g2_gac": {
+      "family": "gbdt_v2",
+      "in_va_rho": 0.124,
+      "pointwise": true,
+      "val_sub": {
+        "gap_pair_acc": 0.6395,
+        "global_auc": 0.6591,
+        "macro_spearman": 0.1585,
+        "weighted_spearman": 0.1928,
+        "within_assay_auc": 0.6073
+      }
+    },
+    "g2_grnk": {
+      "family": "gbdt_v2",
+      "in_va_rho": 0.1542,
+      "pointwise": true,
+      "val_sub": {
+        "gap_pair_acc": 0.6133,
+        "global_auc": 0.691,
+        "macro_spearman": 0.1679,
+        "weighted_spearman": 0.1623,
+        "within_assay_auc": 0.6074
+      }
+    },
+    "g2_mmp_bu": {
+      "family": "mmp_gbdt",
+      "in_va_rho": 0.2274,
+      "pointwise": false,
+      "val_sub": {
+        "gap_pair_acc": 0.6806,
+        "global_auc": 0.5894,
+        "macro_spearman": 0.2122,
+        "weighted_spearman": 0.2434,
+        "within_assay_auc": 0.6388
+      }
+    },
+    "g2_mmp_bw": {
+      "family": "mmp_gbdt",
+      "in_va_rho": 0.2263,
+      "pointwise": false,
+      "val_sub": {
+        "gap_pair_acc": 0.6805,
+        "global_auc": 0.5893,
+        "macro_spearman": 0.212,
+        "weighted_spearman": 0.2437,
+        "within_assay_auc": 0.6384
+      }
+    },
+    "g2_mmp_rw": {
+      "family": "mmp_gbdt",
+      "in_va_rho": 0.2312,
+      "pointwise": false,
+      "val_sub": {
+        "gap_pair_acc": 0.6794,
+        "global_auc": 0.5931,
+        "macro_spearman": 0.2077,
+        "weighted_spearman": 0.244,
+        "within_assay_auc": 0.639
+      }
+    },
+    "g2_pt_ac": {
+      "family": "gbdt_v2",
+      "in_va_rho": 0.1346,
+      "pointwise": true,
+      "val_sub": {
+        "gap_pair_acc": 0.6228,
+        "global_auc": 0.6185,
+        "macro_spearman": 0.1418,
+        "weighted_spearman": 0.168,
+        "within_assay_auc": 0.59
+      }
+    },
+    "g2_pt_reg": {
+      "family": "gbdt_v2",
+      "in_va_rho": 0.1606,
+      "pointwise": true,
+      "val_sub": {
+        "gap_pair_acc": 0.6254,
+        "global_auc": 0.7172,
+        "macro_spearman": 0.1623,
+        "weighted_spearman": 0.1624,
+        "within_assay_auc": 0.6034
+      }
+    },
+    "g2_pt_rnk": {
+      "family": "gbdt_v2",
+      "in_va_rho": 0.1641,
+      "pointwise": true,
+      "val_sub": {
+        "gap_pair_acc": 0.6011,
+        "global_auc": 0.6365,
+        "macro_spearman": 0.1676,
+        "weighted_spearman": 0.1669,
+        "within_assay_auc": 0.6021
+      }
+    },
+    "gp2_bin_ac": {
+      "family": "gp",
+      "in_va_rho": 0.1626,
+      "pointwise": true,
+      "val_sub": {
+        "gap_pair_acc": 0.6368,
+        "global_auc": 0.6051,
+        "macro_spearman": 0.192,
+        "weighted_spearman": 0.1929,
+        "within_assay_auc": 0.6289
+      }
+    },
+    "gp2_bin_raw": {
+      "family": "gp",
+      "in_va_rho": 0.1814,
+      "pointwise": true,
+      "val_sub": {
+        "gap_pair_acc": 0.6278,
+        "global_auc": 0.7,
+        "macro_spearman": 0.2019,
+        "weighted_spearman": 0.1877,
+        "within_assay_auc": 0.6248
+      }
+    },
+    "gp2_cub_ac": {
+      "family": "gp",
+      "in_va_rho": 0.1859,
+      "pointwise": true,
+      "val_sub": {
+        "gap_pair_acc": 0.6446,
+        "global_auc": 0.6159,
+        "macro_spearman": 0.2143,
+        "weighted_spearman": 0.2162,
+        "within_assay_auc": 0.6306
+      }
+    },
+    "gp2_cub_raw": {
+      "family": "gp",
+      "in_va_rho": 0.2053,
+      "pointwise": true,
+      "val_sub": {
+        "gap_pair_acc": 0.6427,
+        "global_auc": 0.6937,
+        "macro_spearman": 0.2132,
+        "weighted_spearman": 0.2085,
+        "within_assay_auc": 0.6212
+      }
+    },
+    "gp2_lap_ac": {
+      "family": "gp",
+      "in_va_rho": 0.1689,
+      "pointwise": true,
+      "val_sub": {
+        "gap_pair_acc": 0.6522,
+        "global_auc": 0.6115,
+        "macro_spearman": 0.2176,
+        "weighted_spearman": 0.2198,
+        "within_assay_auc": 0.6383
+      }
+    },
+    "gp2_lap_ns": {
+      "family": "gp",
+      "in_va_rho": 0.1851,
+      "pointwise": true,
+      "val_sub": {
+        "gap_pair_acc": 0.6423,
+        "global_auc": 0.5964,
+        "macro_spearman": 0.2161,
+        "weighted_spearman": 0.2153,
+        "within_assay_auc": 0.6405
+      }
+    },
+    "gp2_lap_raw": {
+      "family": "gp",
+      "in_va_rho": 0.2,
+      "pointwise": true,
+      "val_sub": {
+        "gap_pair_acc": 0.6422,
+        "global_auc": 0.6942,
+        "macro_spearman": 0.2313,
+        "weighted_spearman": 0.212,
+        "within_assay_auc": 0.6373
+      }
+    },
+    "gp_full_ac": {
+      "family": "gp",
+      "in_va_rho": 0.1786,
+      "pointwise": true,
+      "val_sub": {
+        "gap_pair_acc": 0.6499,
+        "global_auc": 0.6098,
+        "macro_spearman": 0.2143,
+        "weighted_spearman": 0.2193,
+        "within_assay_auc": 0.6396
+      }
+    },
+    "gp_full_ns": {
+      "family": "gp",
+      "in_va_rho": 0.1816,
+      "pointwise": true,
+      "val_sub": {
+        "gap_pair_acc": 0.6411,
+        "global_auc": 0.593,
+        "macro_spearman": 0.2115,
+        "weighted_spearman": 0.2146,
+        "within_assay_auc": 0.6386
+      }
+    },
+    "gp_full_raw": {
+      "family": "gp",
+      "in_va_rho": 0.2019,
+      "pointwise": true,
+      "val_sub": {
+        "gap_pair_acc": 0.6388,
+        "global_auc": 0.6895,
+        "macro_spearman": 0.2292,
+        "weighted_spearman": 0.2103,
+        "within_assay_auc": 0.6336
+      }
+    },
+    "gp_hom_ac": {
+      "family": "gp",
+      "in_va_rho": 0.159,
+      "pointwise": true,
+      "val_sub": {
+        "gap_pair_acc": 0.624,
+        "global_auc": 0.6045,
+        "macro_spearman": 0.1878,
+        "weighted_spearman": 0.1896,
+        "within_assay_auc": 0.6194
+      }
+    },
+    "gp_hom_tc": {
+      "family": "gp",
+      "in_va_rho": 0.1855,
+      "pointwise": true,
+      "val_sub": {
+        "gap_pair_acc": 0.6269,
+        "global_auc": 0.6542,
+        "macro_spearman": 0.2091,
+        "weighted_spearman": 0.2012,
+        "within_assay_auc": 0.6253
+      }
+    },
+    "gp_pharm_ac": {
+      "family": "gp",
+      "in_va_rho": 0.1628,
+      "pointwise": true,
+      "val_sub": {
+        "gap_pair_acc": 0.6421,
+        "global_auc": 0.6116,
+        "macro_spearman": 0.2094,
+        "weighted_spearman": 0.21,
+        "within_assay_auc": 0.6356
+      }
+    },
+    "gp_pharm_ns": {
+      "family": "gp",
+      "in_va_rho": 0.1705,
+      "pointwise": true,
+      "val_sub": {
+        "gap_pair_acc": 0.6329,
+        "global_auc": 0.597,
+        "macro_spearman": 0.2139,
+        "weighted_spearman": 0.2104,
+        "within_assay_auc": 0.6411
+      }
+    },
+    "gp_pharm_raw": {
+      "family": "gp",
+      "in_va_rho": 0.1858,
+      "pointwise": true,
+      "val_sub": {
+        "gap_pair_acc": 0.6285,
+        "global_auc": 0.6969,
+        "macro_spearman": 0.2208,
+        "weighted_spearman": 0.199,
+        "within_assay_auc": 0.6307
+      }
+    },
+    "gp_sharp_ac": {
+      "family": "gp",
+      "in_va_rho": 0.1862,
+      "pointwise": true,
+      "val_sub": {
+        "gap_pair_acc": 0.6487,
+        "global_auc": 0.6112,
+        "macro_spearman": 0.2193,
+        "weighted_spearman": 0.2217,
+        "within_assay_auc": 0.6371
+      }
+    },
+    "gp_sharp_ns": {
+      "family": "gp",
+      "in_va_rho": 0.192,
+      "pointwise": true,
+      "val_sub": {
+        "gap_pair_acc": 0.6358,
+        "global_auc": 0.5978,
+        "macro_spearman": 0.2124,
+        "weighted_spearman": 0.2165,
+        "within_assay_auc": 0.6373
+      }
+    },
+    "gp_sharp_raw": {
+      "family": "gp",
+      "in_va_rho": 0.2016,
+      "pointwise": true,
+      "val_sub": {
+        "gap_pair_acc": 0.6439,
+        "global_auc": 0.6923,
+        "macro_spearman": 0.225,
+        "weighted_spearman": 0.2143,
+        "within_assay_auc": 0.6305
+      }
+    },
+    "v3_mmp_glob_bin": {
+      "family": "mmp_gbdt",
+      "in_va_rho": 0.2199,
+      "pointwise": false,
+      "val_sub": {
+        "gap_pair_acc": 0.6718,
+        "global_auc": 0.5821,
+        "macro_spearman": 0.2348,
+        "weighted_spearman": 0.2473,
+        "within_assay_auc": 0.6329
+      }
+    },
+    "v3_mmp_glob_reg": {
+      "family": "mmp_gbdt",
+      "in_va_rho": 0.224,
+      "pointwise": false,
+      "val_sub": {
+        "gap_pair_acc": 0.6736,
+        "global_auc": 0.5862,
+        "macro_spearman": 0.2306,
+        "weighted_spearman": 0.2499,
+        "within_assay_auc": 0.6363
+      }
+    },
+    "v3_mmp_pt_bin": {
+      "family": "mmp_gbdt",
+      "in_va_rho": 0.1903,
+      "pointwise": false,
+      "val_sub": {
+        "gap_pair_acc": 0.6523,
+        "global_auc": 0.5735,
+        "macro_spearman": 0.1988,
+        "weighted_spearman": 0.2167,
+        "within_assay_auc": 0.6277
+      }
+    },
+    "v3_mmp_pt_reg": {
+      "family": "mmp_gbdt",
+      "in_va_rho": 0.1963,
+      "pointwise": false,
+      "val_sub": {
+        "gap_pair_acc": 0.651,
+        "global_auc": 0.5748,
+        "macro_spearman": 0.2039,
+        "weighted_spearman": 0.2147,
+        "within_assay_auc": 0.6238
+      }
+    },
+    "v3_pt_ac": {
+      "family": "gbdt_v3",
+      "in_va_rho": 0.1411,
+      "pointwise": true,
+      "val_sub": {
+        "gap_pair_acc": 0.6134,
+        "global_auc": 0.602,
+        "macro_spearman": 0.1582,
+        "weighted_spearman": 0.1748,
+        "within_assay_auc": 0.6101
+      }
+    },
+    "v3_pt_ns": {
+      "family": "gbdt_v3",
+      "in_va_rho": 0.1467,
+      "pointwise": true,
+      "val_sub": {
+        "gap_pair_acc": 0.6226,
+        "global_auc": 0.612,
+        "macro_spearman": 0.1526,
+        "weighted_spearman": 0.1863,
+        "within_assay_auc": 0.5945
+      }
+    },
+    "v3_pt_reg": {
+      "family": "gbdt_v3",
+      "in_va_rho": 0.1639,
+      "pointwise": true,
+      "val_sub": {
+        "gap_pair_acc": 0.6233,
+        "global_auc": 0.7021,
+        "macro_spearman": 0.167,
+        "weighted_spearman": 0.1737,
+        "within_assay_auc": 0.5919
+      }
+    },
+    "v3_pt_rnk": {
+      "family": "gbdt_v3",
+      "in_va_rho": 0.1398,
+      "pointwise": true,
+      "val_sub": {
+        "gap_pair_acc": 0.5971,
+        "global_auc": 0.6203,
+        "macro_spearman": 0.1527,
+        "weighted_spearman": 0.1679,
+        "within_assay_auc": 0.5866
+      }
+    }
+  },
+  "seconds": 179.4,
+  "stacks": {
+    "BINARY_META_LR": {
+      "val_sub": {
+        "cal_Br": 0.1148,
+        "cal_LL": 0.3751,
+        "cal_gAUC": 0.7256,
+        "gap_pair_acc": 0.6485,
+        "global_auc": 0.7256,
+        "macro_spearman": 0.2023,
+        "weighted_spearman": 0.2108,
+        "within_assay_auc": 0.6435
+      }
+    },
+    "META_RIDGE_IN_VA": {
+      "val_sub": {
+        "gap_pair_acc": 0.6904,
+        "global_auc": 0.5996,
+        "macro_spearman": 0.2757,
+        "weighted_spearman": 0.2819,
+        "within_assay_auc": 0.6754
+      }
+    },
+    "META_UNCERTAINTY_GATED": {
+      "val_sub": {
+        "gap_pair_acc": 0.6918,
+        "global_auc": 0.5986,
+        "macro_spearman": 0.2756,
+        "weighted_spearman": 0.284,
+        "within_assay_auc": 0.6779
+      }
+    },
+    "STACK_ALL_Z": {
+      "in_va_macro_rho": 0.2704,
+      "in_va_weighted_rho": 0.2984,
+      "val_sub_rank": {
+        "cal_Br": 0.1145,
+        "cal_LL": 0.3746,
+        "cal_gAUC": 0.7267,
+        "gap_pair_acc": 0.6951,
+        "global_auc": 0.5999,
+        "macro_spearman": 0.2774,
+        "weighted_spearman": 0.2875,
+        "within_assay_auc": 0.6784
+      },
+      "val_sub_rank_locked_cal": {
+        "cal_Br": 0.1145,
+        "cal_LL": 0.3746,
+        "cal_gAUC": 0.7267,
+        "gap_pair_acc": 0.6551,
+        "global_auc": 0.7267,
+        "macro_spearman": 0.215,
+        "weighted_spearman": 0.2218,
+        "within_assay_auc": 0.6529
+      },
+      "weights": {
+        "8a_p1_p4_set": 0.142,
+        "8d_molformer_set": 0.071,
+        "8e_selformer_mmp_set": 0.143,
+        "8f_pairwise_mmp_set": 0.071,
+        "g2_mmp_bu": 0.071,
+        "g2_mmp_bw": 0.071,
+        "g2_mmp_rw": 0.071,
+        "gp2_cub_ac": 0.072,
+        "gp2_lap_ns": 0.071,
+        "gp_full_raw": 0.071,
+        "gp_sharp_raw": 0.073,
+        "v3_mmp_glob_reg": 0.071
+      }
+    },
+    "STACK_ALL_Z_PLUS_RANK": {
+      "in_va_macro_rho": 0.2698,
+      "in_va_weighted_rho": 0.2973,
+      "val_sub_rank": {
+        "cal_Br": 0.1145,
+        "cal_LL": 0.3746,
+        "cal_gAUC": 0.7267,
+        "gap_pair_acc": 0.6973,
+        "global_auc": 0.5991,
+        "macro_spearman": 0.2695,
+        "weighted_spearman": 0.2868,
+        "within_assay_auc": 0.6756
+      },
+      "val_sub_rank_locked_cal": {
+        "cal_Br": 0.1145,
+        "cal_LL": 0.3746,
+        "cal_gAUC": 0.7267,
+        "gap_pair_acc": 0.6555,
+        "global_auc": 0.7267,
+        "macro_spearman": 0.216,
+        "weighted_spearman": 0.2225,
+        "within_assay_auc": 0.6533
+      },
+      "weights": {
+        "8a_p1_p4_set": 0.135,
+        "8e_selformer_mmp_set": 0.134,
+        "8f_pairwise_mmp_set": 0.068,
+        "g1_cen": 0.067,
+        "g2_mmp_bu": 0.134,
+        "g2_mmp_rw": 0.125,
+        "gp2_cub_ac": 0.068,
+        "gp_full_raw": 0.067,
+        "gp_sharp_ac": 0.068,
+        "gp_sharp_raw": 0.067,
+        "v3_mmp_glob_reg": 0.067
+      }
+    },
+    "STACK_GBDT_MMP_ONLY": {
+      "in_va_macro_rho": 0.2475,
+      "in_va_weighted_rho": 0.266,
+      "val_sub_rank": {
+        "cal_Br": 0.1146,
+        "cal_LL": 0.3746,
+        "cal_gAUC": 0.7267,
+        "gap_pair_acc": 0.6837,
+        "global_auc": 0.5937,
+        "macro_spearman": 0.2475,
+        "weighted_spearman": 0.263,
+        "within_assay_auc": 0.6549
+      },
+      "val_sub_rank_locked_cal": {
+        "cal_Br": 0.1146,
+        "cal_LL": 0.3746,
+        "cal_gAUC": 0.7267,
+        "gap_pair_acc": 0.6555,
+        "global_auc": 0.7267,
+        "macro_spearman": 0.2136,
+        "weighted_spearman": 0.222,
+        "within_assay_auc": 0.6508
+      },
+      "weights": {
+        "g1_reg": 0.248,
+        "g2_mmp_bw": 0.124,
+        "g2_mmp_rw": 0.258,
+        "v3_mmp_glob_bin": 0.124,
+        "v3_mmp_pt_reg": 0.123,
+        "v3_pt_ac": 0.124
+      }
+    },
+    "STACK_GP_ONLY": {
+      "in_va_macro_rho": 0.2173,
+      "in_va_weighted_rho": 0.2423,
+      "val_sub_rank": {
+        "cal_Br": 0.1146,
+        "cal_LL": 0.3748,
+        "cal_gAUC": 0.7262,
+        "gap_pair_acc": 0.6452,
+        "global_auc": 0.5781,
+        "macro_spearman": 0.2307,
+        "weighted_spearman": 0.2241,
+        "within_assay_auc": 0.6334
+      },
+      "val_sub_rank_locked_cal": {
+        "cal_Br": 0.1146,
+        "cal_LL": 0.3748,
+        "cal_gAUC": 0.7262,
+        "gap_pair_acc": 0.6531,
+        "global_auc": 0.7262,
+        "macro_spearman": 0.2152,
+        "weighted_spearman": 0.2195,
+        "within_assay_auc": 0.6509
+      },
+      "weights": {
+        "gp_full_raw": 0.64,
+        "gp_sharp_ns": 0.359
+      }
+    },
+    "STACK_NEURAL_ONLY": {
+      "in_va_macro_rho": 0.2366,
+      "in_va_weighted_rho": 0.2554,
+      "val_sub_rank": {
+        "cal_Br": 0.1146,
+        "cal_LL": 0.3746,
+        "cal_gAUC": 0.7266,
+        "gap_pair_acc": 0.6621,
+        "global_auc": 0.5844,
+        "macro_spearman": 0.239,
+        "weighted_spearman": 0.2419,
+        "within_assay_auc": 0.6538
+      },
+      "val_sub_rank_locked_cal": {
+        "cal_Br": 0.1146,
+        "cal_LL": 0.3746,
+        "cal_gAUC": 0.7266,
+        "gap_pair_acc": 0.6538,
+        "global_auc": 0.7266,
+        "macro_spearman": 0.2144,
+        "weighted_spearman": 0.2199,
+        "within_assay_auc": 0.6524
+      },
+      "weights": {
+        "8a_p1_p4_set": 0.25,
+        "8b_p1_p2_p4_set": 0.123,
+        "8d_molformer_set": 0.129,
+        "8e_selformer_mmp_set": 0.25,
+        "8f_pairwise_mmp_pair": 0.123,
+        "8f_pairwise_mmp_set": 0.125
+      }
+    },
+    "STACK_POINTWISE_ALL": {
+      "in_va_macro_rho": 0.2503,
+      "in_va_weighted_rho": 0.2815,
+      "val_sub_rank": {
+        "cal_Br": 0.1146,
+        "cal_LL": 0.3747,
+        "cal_gAUC": 0.7264,
+        "gap_pair_acc": 0.6759,
+        "global_auc": 0.5933,
+        "macro_spearman": 0.2634,
+        "weighted_spearman": 0.2652,
+        "within_assay_auc": 0.6674
+      },
+      "val_sub_rank_locked_cal": {
+        "cal_Br": 0.1146,
+        "cal_LL": 0.3747,
+        "cal_gAUC": 0.7264,
+        "gap_pair_acc": 0.6536,
+        "global_auc": 0.7264,
+        "macro_spearman": 0.2133,
+        "weighted_spearman": 0.2193,
+        "within_assay_auc": 0.6511
+      },
+      "weights": {
+        "8a_p1_p4_set": 0.167,
+        "8d_molformer_pair": 0.083,
+        "8e_selformer_mmp_pair": 0.083,
+        "8f_pairwise_mmp_pair": 0.083,
+        "g2_pt_reg": 0.083,
+        "gp2_cub_ac": 0.083,
+        "gp2_lap_raw": 0.083,
+        "gp_full_ns": 0.084,
+        "gp_hom_tc": 0.083,
+        "gp_sharp_ns": 0.083,
+        "v3_pt_reg": 0.083
+      }
+    }
+  }
+}

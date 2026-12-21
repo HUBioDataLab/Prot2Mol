@@ -1,0 +1,18 @@
+{
+  "canonical_smiles_overlap": 0,
+  "compound_overlap": 0,
+  "scaffold_overlap": 0,
+  "seed": 42,
+  "targets": 160,
+  "targets_truncated_gt1022": 31,
+  "targets_with_verified_pocket": 120,
+  "train_assays": 3794,
+  "train_inner_val_rows": 11957,
+  "train_rows": 84281,
+  "train_unique_molecules": 69999,
+  "unique_molecules_total": 100002,
+  "val_assays": 1084,
+  "val_pocket_target_assays": 833,
+  "val_rows": 39557,
+  "val_unique_molecules": 30003
+}

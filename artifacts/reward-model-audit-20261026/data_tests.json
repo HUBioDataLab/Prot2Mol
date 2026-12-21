@@ -1,0 +1,8 @@
+{
+  "command": "HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 .venv/bin/python -m pytest -q -p no:cacheprovider RewardModel/tests/test_label_harmonization.py RewardModel/tests/test_random_assay_split.py RewardModel/tests/test_scaffold_component_split.py RewardModel/tests/test_seen_target_split.py RewardModel/tests/test_reward_model_training_data.py RewardModel/tests/test_reward_model_data_pipeline.py RewardModel/tests/test_reward_model_data_config.py",
+  "exit_code": 0,
+  "passed": 56,
+  "warnings": 12,
+  "duration_seconds": 4.67,
+  "scientific_limit": "Tests explicitly require cross-split label harmonization; pass does not establish isolation."
+}

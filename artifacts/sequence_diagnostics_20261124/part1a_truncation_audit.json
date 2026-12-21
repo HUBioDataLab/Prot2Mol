@@ -1,0 +1,584 @@
+{
+  "ep15": {
+    "by_molecule_length_bin": {
+      "33_64": {
+        "eligible_groups": 2834,
+        "protein_drop": 0.06645476474657769,
+        "ranking_macro": 0.19270554944782026,
+        "rows": 107200,
+        "shuffled_macro": 0.12625078470124257
+      },
+      "65_128": {
+        "eligible_groups": 918,
+        "protein_drop": 0.08923830370467865,
+        "ranking_macro": 0.19467276566045438,
+        "rows": 26709,
+        "shuffled_macro": 0.10543446195577573
+      },
+      "gt_128": {
+        "eligible_groups": 134,
+        "protein_drop": -0.07759085563169253,
+        "ranking_macro": -0.026881763525855706,
+        "rows": 1845,
+        "shuffled_macro": 0.05070909210583683
+      },
+      "le_32": {
+        "eligible_groups": 83,
+        "protein_drop": 0.026324321850811433,
+        "ranking_macro": 0.1368016441795462,
+        "rows": 1203,
+        "shuffled_macro": 0.11047732232873478
+      }
+    },
+    "by_protein_length_bin": {
+      "1023_1500": {
+        "eligible_groups": 652,
+        "pair_accuracy": 0.5808177355186896,
+        "protein_drop": 0.08863979773804224,
+        "ranking_macro": 0.2090360271135856,
+        "rows": 33973,
+        "shuffled_macro": 0.12039622937554335
+      },
+      "301_600": {
+        "eligible_groups": 2083,
+        "pair_accuracy": 0.5824123632999637,
+        "protein_drop": 0.06450642485661165,
+        "ranking_macro": 0.18006090600381885,
+        "rows": 65028,
+        "shuffled_macro": 0.1155544811472072
+      },
+      "601_1022": {
+        "eligible_groups": 762,
+        "pair_accuracy": 0.5661544501936087,
+        "protein_drop": 0.058762951341958164,
+        "ranking_macro": 0.1921760630965738,
+        "rows": 25254,
+        "shuffled_macro": 0.13341311175461565
+      },
+      "gt_1500": {
+        "eligible_groups": 147,
+        "pair_accuracy": 0.6049055304648204,
+        "protein_drop": 0.07840374590708768,
+        "ranking_macro": 0.1898809620905776,
+        "rows": 5575,
+        "shuffled_macro": 0.11147721618348991
+      },
+      "le_300": {
+        "eligible_groups": 325,
+        "pair_accuracy": 0.5533917541523888,
+        "protein_drop": 0.04152570910639494,
+        "ranking_macro": 0.14424765469212547,
+        "rows": 7127,
+        "shuffled_macro": 0.10272194558573053
+      }
+    },
+    "by_protein_truncation": {
+      "truncated_gt1022": {
+        "activity_logits": {
+          "comparable_pairs": 1615170,
+          "defined_groups": 799,
+          "eligible_groups": 799,
+          "gap_pair_accuracy": 0.6079214282436092,
+          "gap_pairs": 588303,
+          "macro_spearman": 0.136225253063755,
+          "pair_accuracy": 0.558485794065021,
+          "weighted_spearman": 0.13969360952158102
+        },
+        "cosine_similarity": {
+          "comparable_pairs": 1615170,
+          "defined_groups": 799,
+          "eligible_groups": 799,
+          "gap_pair_accuracy": 0.5606388204717637,
+          "gap_pairs": 588303,
+          "macro_spearman": 0.06885413319945334,
+          "pair_accuracy": 0.5350805178402274,
+          "weighted_spearman": 0.07404150716386584
+        },
+        "protein_shuffle_macro_drop": 0.0867565691784048,
+        "protein_shuffled_score": {
+          "comparable_pairs": 1615170,
+          "defined_groups": 799,
+          "eligible_groups": 799,
+          "gap_pair_accuracy": 0.6035146854597035,
+          "gap_pairs": 588303,
+          "macro_spearman": 0.11875530955172375,
+          "pair_accuracy": 0.5589396162633036,
+          "weighted_spearman": 0.12310235066614096
+        },
+        "ranking_score": {
+          "comparable_pairs": 1615170,
+          "defined_groups": 799,
+          "eligible_groups": 799,
+          "gap_pair_accuracy": 0.6472557508630756,
+          "gap_pairs": 588303,
+          "macro_spearman": 0.20551187873012855,
+          "pair_accuracy": 0.5833735767752002,
+          "weighted_spearman": 0.19545448447919153
+        },
+        "row_fraction": 0.288762166227356,
+        "rows": 39548
+      },
+      "untruncated_le1022": {
+        "activity_logits": {
+          "comparable_pairs": 4208374,
+          "defined_groups": 3170,
+          "eligible_groups": 3170,
+          "gap_pair_accuracy": 0.6134315825492643,
+          "gap_pairs": 1776842,
+          "macro_spearman": 0.1360463909193458,
+          "pair_accuracy": 0.5670271938758294,
+          "weighted_spearman": 0.1612812044326543
+        },
+        "cosine_similarity": {
+          "comparable_pairs": 4208374,
+          "defined_groups": 3170,
+          "eligible_groups": 3170,
+          "gap_pair_accuracy": 0.5691676581260461,
+          "gap_pairs": 1776842,
+          "macro_spearman": 0.07900729024035176,
+          "pair_accuracy": 0.5392226308783392,
+          "weighted_spearman": 0.08181221446329799
+        },
+        "protein_shuffle_macro_drop": 0.06077444589647141,
+        "protein_shuffled_score": {
+          "comparable_pairs": 4208374,
+          "defined_groups": 3169,
+          "eligible_groups": 3170,
+          "gap_pair_accuracy": 0.596327923360659,
+          "gap_pairs": 1776842,
+          "macro_spearman": 0.11852697841282978,
+          "pair_accuracy": 0.5553932468929805,
+          "weighted_spearman": 0.13854905926967542
+        },
+        "ranking_score": {
+          "comparable_pairs": 4208374,
+          "defined_groups": 3170,
+          "eligible_groups": 3170,
+          "gap_pair_accuracy": 0.6283321758490625,
+          "gap_pairs": 1776842,
+          "macro_spearman": 0.17930142430930118,
+          "pair_accuracy": 0.5772914907277727,
+          "weighted_spearman": 0.1983495688673745
+        },
+        "row_fraction": 0.7112378337726439,
+        "rows": 97409
+      }
+    },
+    "molecules_gt_254_tokens_rows": 596,
+    "overall": {
+      "activity_logits": {
+        "comparable_pairs": 5823544,
+        "defined_groups": 3969,
+        "eligible_groups": 3969,
+        "gap_pair_accuracy": 0.6120609941462363,
+        "gap_pairs": 2365145,
+        "macro_spearman": 0.13608239768512634,
+        "pair_accuracy": 0.5646582218662725,
+        "weighted_spearman": 0.155009582143745
+      },
+      "cosine_similarity": {
+        "comparable_pairs": 5823544,
+        "defined_groups": 3969,
+        "eligible_groups": 3969,
+        "gap_pair_accuracy": 0.5670462064693708,
+        "gap_pairs": 2365145,
+        "macro_spearman": 0.07696335663599857,
+        "pair_accuracy": 0.5380738086635904,
+        "weighted_spearman": 0.07955467066092145
+      },
+      "protein_shuffle_macro_drop": 0.06600489954356238,
+      "protein_shuffled_score": {
+        "comparable_pairs": 5823544,
+        "defined_groups": 3968,
+        "eligible_groups": 3969,
+        "gap_pair_accuracy": 0.5981155489409741,
+        "gap_pairs": 2365145,
+        "macro_spearman": 0.11857295537350927,
+        "pair_accuracy": 0.5563768385711518,
+        "weighted_spearman": 0.13406123627806105
+      },
+      "ranking_score": {
+        "comparable_pairs": 5823544,
+        "defined_groups": 3969,
+        "eligible_groups": 3969,
+        "gap_pair_accuracy": 0.633039200556414,
+        "gap_pairs": 2365145,
+        "macro_spearman": 0.18457785491707165,
+        "pair_accuracy": 0.5789783678117655,
+        "weighted_spearman": 0.19750848972669227
+      }
+    }
+  },
+  "ep6": {
+    "by_molecule_length_bin": {
+      "33_64": {
+        "eligible_groups": 2834,
+        "protein_drop": 0.06645476474657769,
+        "ranking_macro": 0.19270554944782026,
+        "rows": 107200,
+        "shuffled_macro": 0.12625078470124257
+      },
+      "65_128": {
+        "eligible_groups": 918,
+        "protein_drop": 0.08923830370467865,
+        "ranking_macro": 0.19467276566045438,
+        "rows": 26709,
+        "shuffled_macro": 0.10543446195577573
+      },
+      "gt_128": {
+        "eligible_groups": 134,
+        "protein_drop": -0.07759085563169253,
+        "ranking_macro": -0.026881763525855706,
+        "rows": 1845,
+        "shuffled_macro": 0.05070909210583683
+      },
+      "le_32": {
+        "eligible_groups": 83,
+        "protein_drop": 0.026324321850811433,
+        "ranking_macro": 0.1368016441795462,
+        "rows": 1203,
+        "shuffled_macro": 0.11047732232873478
+      }
+    },
+    "by_protein_length_bin": {
+      "1023_1500": {
+        "eligible_groups": 652,
+        "pair_accuracy": 0.5808177355186896,
+        "protein_drop": 0.08863979773804224,
+        "ranking_macro": 0.2090360271135856,
+        "rows": 33973,
+        "shuffled_macro": 0.12039622937554335
+      },
+      "301_600": {
+        "eligible_groups": 2083,
+        "pair_accuracy": 0.5824123632999637,
+        "protein_drop": 0.06450642485661165,
+        "ranking_macro": 0.18006090600381885,
+        "rows": 65028,
+        "shuffled_macro": 0.1155544811472072
+      },
+      "601_1022": {
+        "eligible_groups": 762,
+        "pair_accuracy": 0.5661544501936087,
+        "protein_drop": 0.058762951341958164,
+        "ranking_macro": 0.1921760630965738,
+        "rows": 25254,
+        "shuffled_macro": 0.13341311175461565
+      },
+      "gt_1500": {
+        "eligible_groups": 147,
+        "pair_accuracy": 0.6049055304648204,
+        "protein_drop": 0.07840374590708768,
+        "ranking_macro": 0.1898809620905776,
+        "rows": 5575,
+        "shuffled_macro": 0.11147721618348991
+      },
+      "le_300": {
+        "eligible_groups": 325,
+        "pair_accuracy": 0.5533917541523888,
+        "protein_drop": 0.04152570910639494,
+        "ranking_macro": 0.14424765469212547,
+        "rows": 7127,
+        "shuffled_macro": 0.10272194558573053
+      }
+    },
+    "by_protein_truncation": {
+      "truncated_gt1022": {
+        "activity_logits": {
+          "comparable_pairs": 1615170,
+          "defined_groups": 799,
+          "eligible_groups": 799,
+          "gap_pair_accuracy": 0.6079214282436092,
+          "gap_pairs": 588303,
+          "macro_spearman": 0.136225253063755,
+          "pair_accuracy": 0.558485794065021,
+          "weighted_spearman": 0.13969360952158102
+        },
+        "cosine_similarity": {
+          "comparable_pairs": 1615170,
+          "defined_groups": 799,
+          "eligible_groups": 799,
+          "gap_pair_accuracy": 0.5606388204717637,
+          "gap_pairs": 588303,
+          "macro_spearman": 0.06885413319945334,
+          "pair_accuracy": 0.5350805178402274,
+          "weighted_spearman": 0.07404150716386584
+        },
+        "protein_shuffle_macro_drop": 0.0867565691784048,
+        "protein_shuffled_score": {
+          "comparable_pairs": 1615170,
+          "defined_groups": 799,
+          "eligible_groups": 799,
+          "gap_pair_accuracy": 0.6035146854597035,
+          "gap_pairs": 588303,
+          "macro_spearman": 0.11875530955172375,
+          "pair_accuracy": 0.5589396162633036,
+          "weighted_spearman": 0.12310235066614096
+        },
+        "ranking_score": {
+          "comparable_pairs": 1615170,
+          "defined_groups": 799,
+          "eligible_groups": 799,
+          "gap_pair_accuracy": 0.6472557508630756,
+          "gap_pairs": 588303,
+          "macro_spearman": 0.20551187873012855,
+          "pair_accuracy": 0.5833735767752002,
+          "weighted_spearman": 0.19545448447919153
+        },
+        "row_fraction": 0.288762166227356,
+        "rows": 39548
+      },
+      "untruncated_le1022": {
+        "activity_logits": {
+          "comparable_pairs": 4208374,
+          "defined_groups": 3170,
+          "eligible_groups": 3170,
+          "gap_pair_accuracy": 0.6134315825492643,
+          "gap_pairs": 1776842,
+          "macro_spearman": 0.1360463909193458,
+          "pair_accuracy": 0.5670271938758294,
+          "weighted_spearman": 0.1612812044326543
+        },
+        "cosine_similarity": {
+          "comparable_pairs": 4208374,
+          "defined_groups": 3170,
+          "eligible_groups": 3170,
+          "gap_pair_accuracy": 0.5691676581260461,
+          "gap_pairs": 1776842,
+          "macro_spearman": 0.07900729024035176,
+          "pair_accuracy": 0.5392226308783392,
+          "weighted_spearman": 0.08181221446329799
+        },
+        "protein_shuffle_macro_drop": 0.06077444589647141,
+        "protein_shuffled_score": {
+          "comparable_pairs": 4208374,
+          "defined_groups": 3169,
+          "eligible_groups": 3170,
+          "gap_pair_accuracy": 0.596327923360659,
+          "gap_pairs": 1776842,
+          "macro_spearman": 0.11852697841282978,
+          "pair_accuracy": 0.5553932468929805,
+          "weighted_spearman": 0.13854905926967542
+        },
+        "ranking_score": {
+          "comparable_pairs": 4208374,
+          "defined_groups": 3170,
+          "eligible_groups": 3170,
+          "gap_pair_accuracy": 0.6283321758490625,
+          "gap_pairs": 1776842,
+          "macro_spearman": 0.17930142430930118,
+          "pair_accuracy": 0.5772914907277727,
+          "weighted_spearman": 0.1983495688673745
+        },
+        "row_fraction": 0.7112378337726439,
+        "rows": 97409
+      }
+    },
+    "molecules_gt_254_tokens_rows": 596,
+    "overall": {
+      "activity_logits": {
+        "comparable_pairs": 5823544,
+        "defined_groups": 3969,
+        "eligible_groups": 3969,
+        "gap_pair_accuracy": 0.6120609941462363,
+        "gap_pairs": 2365145,
+        "macro_spearman": 0.13608239768512634,
+        "pair_accuracy": 0.5646582218662725,
+        "weighted_spearman": 0.155009582143745
+      },
+      "cosine_similarity": {
+        "comparable_pairs": 5823544,
+        "defined_groups": 3969,
+        "eligible_groups": 3969,
+        "gap_pair_accuracy": 0.5670462064693708,
+        "gap_pairs": 2365145,
+        "macro_spearman": 0.07696335663599857,
+        "pair_accuracy": 0.5380738086635904,
+        "weighted_spearman": 0.07955467066092145
+      },
+      "protein_shuffle_macro_drop": 0.06600489954356238,
+      "protein_shuffled_score": {
+        "comparable_pairs": 5823544,
+        "defined_groups": 3968,
+        "eligible_groups": 3969,
+        "gap_pair_accuracy": 0.5981155489409741,
+        "gap_pairs": 2365145,
+        "macro_spearman": 0.11857295537350927,
+        "pair_accuracy": 0.5563768385711518,
+        "weighted_spearman": 0.13406123627806105
+      },
+      "ranking_score": {
+        "comparable_pairs": 5823544,
+        "defined_groups": 3969,
+        "eligible_groups": 3969,
+        "gap_pair_accuracy": 0.633039200556414,
+        "gap_pairs": 2365145,
+        "macro_spearman": 0.18457785491707165,
+        "pair_accuracy": 0.5789783678117655,
+        "weighted_spearman": 0.19750848972669227
+      }
+    }
+  },
+  "uniprot_pocket_truncation_audit": {
+    "audited_top_truncated_targets": 200,
+    "exact_seq_matched": 200,
+    "examples": [
+      {
+        "accession": "P29597",
+        "protein_length": 1187,
+        "site_range": [
+          902,
+          1022
+        ],
+        "sites_cut_ge1022": 1,
+        "target_chembl_id": "CHEMBL3553",
+        "total_sites": 11,
+        "val_rows": 1915
+      },
+      {
+        "accession": "P35968",
+        "protein_length": 1356,
+        "site_range": [
+          839,
+          1027
+        ],
+        "sites_cut_ge1022": 1,
+        "target_chembl_id": "CHEMBL279",
+        "total_sites": 11,
+        "val_rows": 1464
+      },
+      {
+        "accession": "P42345",
+        "protein_length": 2549,
+        "site_range": [
+          1661,
+          2356
+        ],
+        "sites_cut_ge1022": 17,
+        "target_chembl_id": "CHEMBL2842",
+        "total_sites": 17,
+        "val_rows": 1269
+      },
+      {
+        "accession": "Q92793",
+        "protein_length": 2442,
+        "site_range": [
+          362,
+          1739
+        ],
+        "sites_cut_ge1022": 17,
+        "target_chembl_id": "CHEMBL5747",
+        "total_sites": 29,
+        "val_rows": 1168
+      },
+      {
+        "accession": "O75762",
+        "protein_length": 1119,
+        "site_range": [
+          413,
+          1051
+        ],
+        "sites_cut_ge1022": 7,
+        "target_chembl_id": "CHEMBL6007",
+        "total_sites": 17,
+        "val_rows": 1153
+      },
+      {
+        "accession": "P27958",
+        "protein_length": 3011,
+        "site_range": [
+          951,
+          2738
+        ],
+        "sites_cut_ge1022": 23,
+        "target_chembl_id": "CHEMBL3638344",
+        "total_sites": 26,
+        "val_rows": 310
+      },
+      {
+        "accession": "P49327",
+        "protein_length": 2511,
+        "site_range": [
+          160,
+          2480
+        ],
+        "sites_cut_ge1022": 37,
+        "target_chembl_id": "CHEMBL4158",
+        "total_sites": 46,
+        "val_rows": 263
+      },
+      {
+        "accession": "P35228",
+        "protein_length": 1153,
+        "site_range": [
+          109,
+          1089
+        ],
+        "sites_cut_ge1022": 6,
+        "target_chembl_id": "CHEMBL4481",
+        "total_sites": 45,
+        "val_rows": 217
+      },
+      {
+        "accession": "P08581",
+        "protein_length": 1390,
+        "site_range": [
+          1083,
+          1203
+        ],
+        "sites_cut_ge1022": 11,
+        "target_chembl_id": "CHEMBL3717",
+        "total_sites": 11,
+        "val_rows": 202
+      },
+      {
+        "accession": "Q9UM73",
+        "protein_length": 1620,
+        "site_range": [
+          1123,
+          1269
+        ],
+        "sites_cut_ge1022": 7,
+        "target_chembl_id": "CHEMBL4247",
+        "total_sites": 7,
+        "val_rows": 191
+      },
+      {
+        "accession": "P0DTD1",
+        "protein_length": 7096,
+        "site_range": [
+          199,
+          7000
+        ],
+        "sites_cut_ge1022": 101,
+        "target_chembl_id": "CHEMBL4523582",
+        "total_sites": 113,
+        "val_rows": 178
+      },
+      {
+        "accession": "Q9H2K2",
+        "protein_length": 1166,
+        "site_range": [
+          1080,
+          1091
+        ],
+        "sites_cut_ge1022": 4,
+        "target_chembl_id": "CHEMBL6154",
+        "total_sites": 4,
+        "val_rows": 143
+      }
+    ],
+    "fraction_rows_all_sites_cut": 0.08526666916532363,
+    "fraction_rows_any_site_cut": 0.3763726996739253,
+    "fraction_targets_all_sites_cut": 0.12418300653594772,
+    "fraction_targets_any_site_cut": 0.45751633986928103,
+    "rows_all_sites_cut": 2275,
+    "rows_any_site_cut": 10042,
+    "rows_with_sites": 26681,
+    "targets_with_ALL_sites_truncated": 19,
+    "targets_with_any_site_truncated": 70,
+    "total_truncated_val_targets": 241,
+    "with_binding_or_active_sites": 153
+  },
+  "val_rows": 136957
+}

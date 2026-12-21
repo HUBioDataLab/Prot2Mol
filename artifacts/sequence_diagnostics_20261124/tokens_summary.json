@@ -1,0 +1,10 @@
+{
+  "elapsed_seconds": 43.172500133514404,
+  "mean_mol_tokens": 55.07927841443171,
+  "mol_gb": 8.460346368,
+  "n_molecules": 100002,
+  "n_proteins": 160,
+  "prot_mb": 141.46304,
+  "total_mol_tokens": 5508038,
+  "total_prot_residues": 110518
+}

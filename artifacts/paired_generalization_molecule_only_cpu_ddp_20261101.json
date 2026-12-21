@@ -1,0 +1,78 @@
+{
+  "purpose": "runtime qualification only",
+  "cases": [
+    {
+      "case": "full_pair",
+      "losses": [
+        5.132554531097412,
+        7.031245231628418,
+        4.119907855987549
+      ],
+      "trainable": 34133,
+      "readout": "ranking_head",
+      "adaptation": {
+        "protein": {
+          "mode": "full",
+          "adapted_modules": [],
+          "total_parameters": 16594,
+          "trainable_parameters": 16594
+        },
+        "molecule": {
+          "mode": "full",
+          "adapted_modules": [],
+          "total_parameters": 15456,
+          "trainable_parameters": 15456
+        }
+      },
+      "parameter_sha256": "f6b2f3c9f0cbc685ae687efd1b8755b0c4690073dabb577018cd15cf2679f078",
+      "model_overrides": {},
+      "optimizer_weight_decay": 0.01
+    },
+    {
+      "case": "molecule_only",
+      "losses": [
+        4.373454570770264,
+        7.044648170471191,
+        4.54363489151001
+      ],
+      "trainable": 34133,
+      "readout": "ranking_head",
+      "adaptation": {
+        "protein": {
+          "mode": "full",
+          "adapted_modules": [],
+          "total_parameters": 16594,
+          "trainable_parameters": 16594
+        },
+        "molecule": {
+          "mode": "full",
+          "adapted_modules": [],
+          "total_parameters": 15456,
+          "trainable_parameters": 15456
+        }
+      },
+      "parameter_sha256": "7258ef9fb14413ef5e9b744448723d81822248e38660565cf51022d4a1036893",
+      "model_overrides": {
+        "protein_input_mode": "constant",
+        "protein_constant_token_ids": [
+          0,
+          6,
+          2
+        ]
+      },
+      "optimizer_weight_decay": 0.01
+    }
+  ],
+  "world_size": 2,
+  "device": "cpu",
+  "torch_version": "2.13.0",
+  "real_config": null,
+  "control_grid": false,
+  "training_noise_rms": null,
+  "leak_grid": true,
+  "tiny_encoder_widths": [
+    12,
+    16
+  ],
+  "visible_devices": ""
+}

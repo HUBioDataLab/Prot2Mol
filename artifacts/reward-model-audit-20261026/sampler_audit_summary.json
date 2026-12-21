@@ -1,0 +1,21 @@
+{
+  "random": {
+    "batches": 12821,
+    "unique_targets_mean": 11.882926448794946,
+    "unique_targets_q05": 11.0,
+    "one_target_batches": 0,
+    "same_target_offdiagonal_fraction_mean": 0.0017844776443949677,
+    "zero_active_batch_count": 0,
+    "active_groups_mean": 9.300756571250293
+  },
+  "bucket": {
+    "batches": 12821,
+    "unique_targets_mean": 10.941268231807191,
+    "unique_targets_q05": 9.0,
+    "one_target_batches": 0,
+    "same_target_offdiagonal_fraction_mean": 0.02080984558950396,
+    "zero_active_batch_count": 0,
+    "active_groups_mean": 9.300756571250293
+  },
+  "seconds": 39.4015998840332
+}

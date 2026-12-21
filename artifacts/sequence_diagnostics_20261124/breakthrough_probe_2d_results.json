@@ -1,0 +1,173 @@
+{
+  "results": {
+    "ENS_2D_PerTarget+Global_XGB": {
+      "gap_pair_accuracy": 0.6464,
+      "macro_spearman": 0.2104,
+      "pair_accuracy": 0.5889,
+      "weighted_spearman": 0.2232
+    },
+    "ENS_2D_XGB_+_M012": {
+      "gap_pair_accuracy": 0.6721,
+      "macro_spearman": 0.2327,
+      "pair_accuracy": 0.6046,
+      "weighted_spearman": 0.2573
+    },
+    "ENS_2D_XGB_+_kNN_FCFP4": {
+      "gap_pair_accuracy": 0.6469,
+      "macro_spearman": 0.214,
+      "pair_accuracy": 0.5895,
+      "weighted_spearman": 0.2255
+    },
+    "Global_XGB_RDKit+FCFP512_pairwise_rank": {
+      "gap_pair_accuracy": 0.6111,
+      "macro_spearman": 0.1229,
+      "pair_accuracy": 0.5667,
+      "weighted_spearman": 0.1542
+    },
+    "PerTarget_XGB_ALL_assay_centered_reg": {
+      "gap_pair_accuracy": 0.6109,
+      "macro_spearman": 0.1769,
+      "pair_accuracy": 0.5669,
+      "weighted_spearman": 0.1793
+    },
+    "PerTarget_XGB_ALL_pairwise_rank": {
+      "gap_pair_accuracy": 0.6079,
+      "macro_spearman": 0.174,
+      "pair_accuracy": 0.567,
+      "weighted_spearman": 0.1791
+    },
+    "PerTarget_XGB_ALL_raw_reg": {
+      "gap_pair_accuracy": 0.6152,
+      "macro_spearman": 0.1787,
+      "pair_accuracy": 0.5676,
+      "weighted_spearman": 0.1643
+    },
+    "PerTarget_XGB_FCFP4+RDKit_pairwise_rank": {
+      "gap_pair_accuracy": 0.5972,
+      "macro_spearman": 0.1576,
+      "pair_accuracy": 0.5592,
+      "weighted_spearman": 0.168
+    },
+    "PerTarget_XGB_FCFP4+RDKit_raw_reg": {
+      "gap_pair_accuracy": 0.6083,
+      "macro_spearman": 0.1777,
+      "pair_accuracy": 0.5662,
+      "weighted_spearman": 0.1648
+    },
+    "PerTarget_XGB_RDKit210_pairwise_rank": {
+      "gap_pair_accuracy": 0.5977,
+      "macro_spearman": 0.1399,
+      "pair_accuracy": 0.561,
+      "weighted_spearman": 0.1554
+    },
+    "PerTarget_XGB_RDKit210_raw_reg": {
+      "gap_pair_accuracy": 0.603,
+      "macro_spearman": 0.157,
+      "pair_accuracy": 0.5629,
+      "weighted_spearman": 0.1475
+    },
+    "REF_M012_ep6": {
+      "gap_pair_accuracy": 0.6482,
+      "macro_spearman": 0.1964,
+      "pair_accuracy": 0.5899,
+      "weighted_spearman": 0.2214
+    },
+    "kNN_ECFP4_count_assay_centered_k20": {
+      "gap_pair_accuracy": 0.5598,
+      "macro_spearman": 0.0947,
+      "pair_accuracy": 0.5358,
+      "weighted_spearman": 0.1049
+    },
+    "kNN_ECFP4_count_assay_centered_k50": {
+      "gap_pair_accuracy": 0.5566,
+      "macro_spearman": 0.0987,
+      "pair_accuracy": 0.5343,
+      "weighted_spearman": 0.1093
+    },
+    "kNN_ECFP4_count_raw_k20": {
+      "gap_pair_accuracy": 0.5629,
+      "macro_spearman": 0.0742,
+      "pair_accuracy": 0.5355,
+      "weighted_spearman": 0.0933
+    },
+    "kNN_ECFP4_count_raw_k50": {
+      "gap_pair_accuracy": 0.5585,
+      "macro_spearman": 0.085,
+      "pair_accuracy": 0.5331,
+      "weighted_spearman": 0.0939
+    },
+    "kNN_FCFP4+AP+TT_assay_centered_k20": {
+      "gap_pair_accuracy": 0.5614,
+      "macro_spearman": 0.1037,
+      "pair_accuracy": 0.5367,
+      "weighted_spearman": 0.1029
+    },
+    "kNN_FCFP4+AP+TT_assay_centered_k50": {
+      "gap_pair_accuracy": 0.5661,
+      "macro_spearman": 0.106,
+      "pair_accuracy": 0.5402,
+      "weighted_spearman": 0.1101
+    },
+    "kNN_FCFP4+AP+TT_raw_k20": {
+      "gap_pair_accuracy": 0.5525,
+      "macro_spearman": 0.0955,
+      "pair_accuracy": 0.531,
+      "weighted_spearman": 0.1009
+    },
+    "kNN_FCFP4+AP+TT_raw_k50": {
+      "gap_pair_accuracy": 0.556,
+      "macro_spearman": 0.0857,
+      "pair_accuracy": 0.5328,
+      "weighted_spearman": 0.0979
+    },
+    "kNN_FCFP4_pharm_assay_centered_k20": {
+      "gap_pair_accuracy": 0.563,
+      "macro_spearman": 0.0944,
+      "pair_accuracy": 0.5389,
+      "weighted_spearman": 0.1002
+    },
+    "kNN_FCFP4_pharm_assay_centered_k50": {
+      "gap_pair_accuracy": 0.563,
+      "macro_spearman": 0.0984,
+      "pair_accuracy": 0.5395,
+      "weighted_spearman": 0.1029
+    },
+    "kNN_FCFP4_pharm_raw_k20": {
+      "gap_pair_accuracy": 0.5672,
+      "macro_spearman": 0.0755,
+      "pair_accuracy": 0.5386,
+      "weighted_spearman": 0.0937
+    },
+    "kNN_FCFP4_pharm_raw_k50": {
+      "gap_pair_accuracy": 0.5627,
+      "macro_spearman": 0.0866,
+      "pair_accuracy": 0.5366,
+      "weighted_spearman": 0.0868
+    },
+    "kNN_RDKit210_z_assay_centered_k20": {
+      "gap_pair_accuracy": 0.5722,
+      "macro_spearman": 0.1029,
+      "pair_accuracy": 0.5422,
+      "weighted_spearman": 0.1123
+    },
+    "kNN_RDKit210_z_assay_centered_k50": {
+      "gap_pair_accuracy": 0.576,
+      "macro_spearman": 0.114,
+      "pair_accuracy": 0.5466,
+      "weighted_spearman": 0.1252
+    },
+    "kNN_RDKit210_z_raw_k20": {
+      "gap_pair_accuracy": 0.5611,
+      "macro_spearman": 0.0864,
+      "pair_accuracy": 0.536,
+      "weighted_spearman": 0.0946
+    },
+    "kNN_RDKit210_z_raw_k50": {
+      "gap_pair_accuracy": 0.5647,
+      "macro_spearman": 0.1,
+      "pair_accuracy": 0.539,
+      "weighted_spearman": 0.1001
+    }
+  },
+  "seconds": 871.9720113277435
+}

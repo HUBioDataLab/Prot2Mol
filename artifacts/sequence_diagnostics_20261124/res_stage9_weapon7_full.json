@@ -1,0 +1,406 @@
+{
+  "n_fit_pt_mmp": 1536,
+  "results": {
+    "diffgp_11v_med_ac": {
+      "test_full": {
+        "gap_pair_acc": 0.6581,
+        "global_auc": 0.707,
+        "macro_spearman": 0.2231,
+        "weighted_spearman": 0.2452,
+        "within_assay_auc": 0.6505
+      },
+      "val_full": {
+        "gap_pair_acc": 0.6528,
+        "global_auc": 0.7095,
+        "macro_spearman": 0.2181,
+        "weighted_spearman": 0.2463,
+        "within_assay_auc": 0.63
+      }
+    },
+    "diffgp_11v_med_ns": {
+      "test_full": {
+        "gap_pair_acc": 0.6567,
+        "global_auc": 0.6762,
+        "macro_spearman": 0.217,
+        "weighted_spearman": 0.2449,
+        "within_assay_auc": 0.6476
+      },
+      "val_full": {
+        "gap_pair_acc": 0.6484,
+        "global_auc": 0.6871,
+        "macro_spearman": 0.2123,
+        "weighted_spearman": 0.2444,
+        "within_assay_auc": 0.6228
+      }
+    },
+    "diffgp_11v_tight_ac": {
+      "test_full": {
+        "gap_pair_acc": 0.6581,
+        "global_auc": 0.7095,
+        "macro_spearman": 0.2245,
+        "weighted_spearman": 0.2477,
+        "within_assay_auc": 0.6512
+      },
+      "val_full": {
+        "gap_pair_acc": 0.654,
+        "global_auc": 0.713,
+        "macro_spearman": 0.2187,
+        "weighted_spearman": 0.2477,
+        "within_assay_auc": 0.631
+      }
+    },
+    "diffgp_11v_tight_ns": {
+      "test_full": {
+        "gap_pair_acc": 0.6563,
+        "global_auc": 0.676,
+        "macro_spearman": 0.2165,
+        "weighted_spearman": 0.2455,
+        "within_assay_auc": 0.646
+      },
+      "val_full": {
+        "gap_pair_acc": 0.6491,
+        "global_auc": 0.6924,
+        "macro_spearman": 0.2149,
+        "weighted_spearman": 0.2455,
+        "within_assay_auc": 0.6229
+      }
+    },
+    "diffgp_11v_wide_ac": {
+      "test_full": {
+        "gap_pair_acc": 0.6612,
+        "global_auc": 0.6997,
+        "macro_spearman": 0.2191,
+        "weighted_spearman": 0.2457,
+        "within_assay_auc": 0.6475
+      },
+      "val_full": {
+        "gap_pair_acc": 0.6485,
+        "global_auc": 0.6959,
+        "macro_spearman": 0.2106,
+        "weighted_spearman": 0.2398,
+        "within_assay_auc": 0.6241
+      }
+    },
+    "diffgp_11v_wide_ns": {
+      "test_full": {
+        "gap_pair_acc": 0.6586,
+        "global_auc": 0.6733,
+        "macro_spearman": 0.2194,
+        "weighted_spearman": 0.2446,
+        "within_assay_auc": 0.6479
+      },
+      "val_full": {
+        "gap_pair_acc": 0.6457,
+        "global_auc": 0.6742,
+        "macro_spearman": 0.2152,
+        "weighted_spearman": 0.2412,
+        "within_assay_auc": 0.6225
+      }
+    },
+    "diffgp_pharm_ac": {
+      "test_full": {
+        "gap_pair_acc": 0.6613,
+        "global_auc": 0.6878,
+        "macro_spearman": 0.2242,
+        "weighted_spearman": 0.2475,
+        "within_assay_auc": 0.6554
+      },
+      "val_full": {
+        "gap_pair_acc": 0.6547,
+        "global_auc": 0.6812,
+        "macro_spearman": 0.2233,
+        "weighted_spearman": 0.2432,
+        "within_assay_auc": 0.6395
+      }
+    },
+    "diffgp_pharm_ns": {
+      "test_full": {
+        "gap_pair_acc": 0.6573,
+        "global_auc": 0.6573,
+        "macro_spearman": 0.224,
+        "weighted_spearman": 0.2451,
+        "within_assay_auc": 0.6551
+      },
+      "val_full": {
+        "gap_pair_acc": 0.6488,
+        "global_auc": 0.6574,
+        "macro_spearman": 0.2221,
+        "weighted_spearman": 0.2435,
+        "within_assay_auc": 0.637
+      }
+    },
+    "diffgp_saprot_ac": {
+      "test_full": {
+        "gap_pair_acc": 0.6619,
+        "global_auc": 0.7025,
+        "macro_spearman": 0.2261,
+        "weighted_spearman": 0.2454,
+        "within_assay_auc": 0.6593
+      },
+      "val_full": {
+        "gap_pair_acc": 0.6518,
+        "global_auc": 0.7024,
+        "macro_spearman": 0.2173,
+        "weighted_spearman": 0.2441,
+        "within_assay_auc": 0.636
+      }
+    },
+    "diffgp_saprot_ns": {
+      "test_full": {
+        "gap_pair_acc": 0.6553,
+        "global_auc": 0.6706,
+        "macro_spearman": 0.2217,
+        "weighted_spearman": 0.2414,
+        "within_assay_auc": 0.6548
+      },
+      "val_full": {
+        "gap_pair_acc": 0.6462,
+        "global_auc": 0.6761,
+        "macro_spearman": 0.2187,
+        "weighted_spearman": 0.2412,
+        "within_assay_auc": 0.633
+      }
+    },
+    "dkl_diffgp_film_ac": {
+      "test_full": {
+        "gap_pair_acc": 0.6204,
+        "global_auc": 0.658,
+        "macro_spearman": 0.1684,
+        "weighted_spearman": 0.1672,
+        "within_assay_auc": 0.6185
+      },
+      "val_full": {
+        "gap_pair_acc": 0.6227,
+        "global_auc": 0.6602,
+        "macro_spearman": 0.1595,
+        "weighted_spearman": 0.1693,
+        "within_assay_auc": 0.6027
+      }
+    },
+    "dkl_diffgp_film_ns": {
+      "test_full": {
+        "gap_pair_acc": 0.6234,
+        "global_auc": 0.6325,
+        "macro_spearman": 0.1697,
+        "weighted_spearman": 0.1702,
+        "within_assay_auc": 0.6152
+      },
+      "val_full": {
+        "gap_pair_acc": 0.6233,
+        "global_auc": 0.6476,
+        "macro_spearman": 0.1547,
+        "weighted_spearman": 0.1711,
+        "within_assay_auc": 0.596
+      }
+    },
+    "dkl_diffgp_hyb2_ns": {
+      "test_full": {
+        "gap_pair_acc": 0.6445,
+        "global_auc": 0.6668,
+        "macro_spearman": 0.2145,
+        "weighted_spearman": 0.2314,
+        "within_assay_auc": 0.6439
+      },
+      "val_full": {
+        "gap_pair_acc": 0.6474,
+        "global_auc": 0.6785,
+        "macro_spearman": 0.2067,
+        "weighted_spearman": 0.235,
+        "within_assay_auc": 0.6206
+      }
+    },
+    "dkl_diffgp_hyb_ac": {
+      "test_full": {
+        "gap_pair_acc": 0.65,
+        "global_auc": 0.6967,
+        "macro_spearman": 0.2169,
+        "weighted_spearman": 0.2339,
+        "within_assay_auc": 0.6477
+      },
+      "val_full": {
+        "gap_pair_acc": 0.6477,
+        "global_auc": 0.6928,
+        "macro_spearman": 0.2121,
+        "weighted_spearman": 0.2331,
+        "within_assay_auc": 0.6269
+      }
+    },
+    "dkl_diffgp_hyb_ns": {
+      "test_full": {
+        "gap_pair_acc": 0.6488,
+        "global_auc": 0.6654,
+        "macro_spearman": 0.2123,
+        "weighted_spearman": 0.2326,
+        "within_assay_auc": 0.6431
+      },
+      "val_full": {
+        "gap_pair_acc": 0.6447,
+        "global_auc": 0.6703,
+        "macro_spearman": 0.2069,
+        "weighted_spearman": 0.2347,
+        "within_assay_auc": 0.618
+      }
+    },
+    "gp_11v2_raw": {
+      "test_full": {
+        "gap_pair_acc": 0.659,
+        "global_auc": 0.7802,
+        "macro_spearman": 0.2255,
+        "weighted_spearman": 0.2472,
+        "within_assay_auc": 0.6491
+      },
+      "val_full": {
+        "gap_pair_acc": 0.6445,
+        "global_auc": 0.7817,
+        "macro_spearman": 0.2135,
+        "weighted_spearman": 0.2333,
+        "within_assay_auc": 0.6303
+      }
+    },
+    "gp_11v_bin": {
+      "test_full": {
+        "gap_pair_acc": 0.6157,
+        "global_auc": 0.7698,
+        "macro_spearman": 0.1641,
+        "weighted_spearman": 0.1806,
+        "within_assay_auc": 0.625
+      },
+      "val_full": {
+        "gap_pair_acc": 0.607,
+        "global_auc": 0.772,
+        "macro_spearman": 0.1631,
+        "weighted_spearman": 0.1605,
+        "within_assay_auc": 0.6169
+      }
+    },
+    "gp_11v_raw": {
+      "test_full": {
+        "gap_pair_acc": 0.6566,
+        "global_auc": 0.7799,
+        "macro_spearman": 0.2228,
+        "weighted_spearman": 0.2439,
+        "within_assay_auc": 0.6486
+      },
+      "val_full": {
+        "gap_pair_acc": 0.643,
+        "global_auc": 0.7788,
+        "macro_spearman": 0.2085,
+        "weighted_spearman": 0.2303,
+        "within_assay_auc": 0.6284
+      }
+    },
+    "mmp_10v_pt_bin": {
+      "test_full": {
+        "gap_pair_acc": 0.6302,
+        "global_auc": 0.5469,
+        "macro_spearman": 0.1701,
+        "weighted_spearman": 0.1899,
+        "within_assay_auc": 0.6113
+      },
+      "val_full": {
+        "gap_pair_acc": 0.6323,
+        "global_auc": 0.5538,
+        "macro_spearman": 0.1676,
+        "weighted_spearman": 0.186,
+        "within_assay_auc": 0.6075
+      }
+    },
+    "mmp_10v_pt_ns": {
+      "test_full": {
+        "gap_pair_acc": 0.626,
+        "global_auc": 0.5459,
+        "macro_spearman": 0.1653,
+        "weighted_spearman": 0.1874,
+        "within_assay_auc": 0.6134
+      },
+      "val_full": {
+        "gap_pair_acc": 0.6321,
+        "global_auc": 0.5528,
+        "macro_spearman": 0.1656,
+        "weighted_spearman": 0.1866,
+        "within_assay_auc": 0.6029
+      }
+    },
+    "mmp_10v_pt_reg": {
+      "test_full": {
+        "gap_pair_acc": 0.6324,
+        "global_auc": 0.5484,
+        "macro_spearman": 0.1741,
+        "weighted_spearman": 0.1959,
+        "within_assay_auc": 0.6168
+      },
+      "val_full": {
+        "gap_pair_acc": 0.6289,
+        "global_auc": 0.5533,
+        "macro_spearman": 0.1701,
+        "weighted_spearman": 0.1867,
+        "within_assay_auc": 0.6122
+      }
+    },
+    "ptmf_diffgp_ac": {
+      "test_full": {
+        "gap_pair_acc": 0.6313,
+        "global_auc": 0.687,
+        "macro_spearman": 0.168,
+        "weighted_spearman": 0.1996,
+        "within_assay_auc": 0.6109
+      },
+      "val_full": {
+        "gap_pair_acc": 0.6132,
+        "global_auc": 0.694,
+        "macro_spearman": 0.1591,
+        "weighted_spearman": 0.1841,
+        "within_assay_auc": 0.5875
+      }
+    },
+    "ptmf_diffgp_ns": {
+      "test_full": {
+        "gap_pair_acc": 0.6253,
+        "global_auc": 0.6641,
+        "macro_spearman": 0.1695,
+        "weighted_spearman": 0.1978,
+        "within_assay_auc": 0.612
+      },
+      "val_full": {
+        "gap_pair_acc": 0.6051,
+        "global_auc": 0.672,
+        "macro_spearman": 0.1589,
+        "weighted_spearman": 0.1802,
+        "within_assay_auc": 0.5868
+      }
+    },
+    "ptmf_gp_bin": {
+      "test_full": {
+        "gap_pair_acc": 0.5991,
+        "global_auc": 0.7581,
+        "macro_spearman": 0.1208,
+        "weighted_spearman": 0.1477,
+        "within_assay_auc": 0.5818
+      },
+      "val_full": {
+        "gap_pair_acc": 0.5827,
+        "global_auc": 0.7681,
+        "macro_spearman": 0.126,
+        "weighted_spearman": 0.1186,
+        "within_assay_auc": 0.5752
+      }
+    },
+    "ptmf_gp_raw": {
+      "test_full": {
+        "gap_pair_acc": 0.6257,
+        "global_auc": 0.7665,
+        "macro_spearman": 0.1665,
+        "weighted_spearman": 0.1904,
+        "within_assay_auc": 0.604
+      },
+      "val_full": {
+        "gap_pair_acc": 0.6082,
+        "global_auc": 0.7704,
+        "macro_spearman": 0.1571,
+        "weighted_spearman": 0.1695,
+        "within_assay_auc": 0.5917
+      }
+    }
+  },
+  "seconds": 1668.4
+}

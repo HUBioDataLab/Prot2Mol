@@ -1,0 +1,1201 @@
+{
+  "anchor_m012_ep6_full1p68M": {
+    "binary": {
+      "balanced_acc_at_0_5": 0.5924949495549557,
+      "brier": 0.128242426606193,
+      "f1_at_0_5": 0.8994431990744088,
+      "global_pr_auc": 0.9340291061637719,
+      "global_roc_auc": 0.7151657424449932,
+      "log_loss": 0.4093779811321236,
+      "mixed_label_assays": 502,
+      "within_assay_auc_drop": 0.03399312315891889,
+      "within_assay_roc_auc": 0.6128809815450901,
+      "within_assay_roc_auc_swapped": 0.5788878583861712
+    },
+    "ranking": {
+      "protein_drop": 0.07275934830749617,
+      "swapped": {
+        "comparable_pairs": 2150746,
+        "defined_groups": 1083,
+        "eligible_groups": 1084,
+        "gap_pair_accuracy": 0.603595672974624,
+        "gap_pairs": 874134,
+        "macro_spearman": 0.12367572851367645,
+        "pair_accuracy": 0.560403692486235,
+        "weighted_spearman": 0.14512939760539553
+      },
+      "true": {
+        "comparable_pairs": 2150746,
+        "defined_groups": 1084,
+        "eligible_groups": 1084,
+        "gap_pair_accuracy": 0.6482421459410114,
+        "gap_pairs": 874134,
+        "macro_spearman": 0.19643507682117262,
+        "pair_accuracy": 0.5898678877003607,
+        "weighted_spearman": 0.2213644452550541
+      },
+      "z_act_macro_spearman": 0.149271014414485
+    }
+  },
+  "arms": {
+    "4a_molformer_top4_K64_noaux": {
+      "binary": {
+        "balanced_acc_at_0_5": 0.5669804329196227,
+        "brier": 0.2109421749294191,
+        "f1_at_0_5": 0.7897877876250101,
+        "global_pr_auc": 0.9063979405210769,
+        "global_roc_auc": 0.6215865460465426,
+        "log_loss": 0.6140329204559635,
+        "mixed_label_assays": 502,
+        "within_assay_auc_drop": 0.06622725490294956,
+        "within_assay_roc_auc": 0.5831200514882006,
+        "within_assay_roc_auc_swapped": 0.516892796585251
+      },
+      "binary_calibrated": {
+        "balanced_acc_at_0_5": 0.5360279247934623,
+        "brier": 0.14476780201351153,
+        "f1_at_0_5": 0.8884670693126259,
+        "global_pr_auc": 0.907564143280504,
+        "global_roc_auc": 0.6252191917069397,
+        "log_loss": 0.45541593295817623,
+        "mixed_label_assays": 502,
+        "platt_abc": [
+          0.7876617181882316,
+          1.009404256704371,
+          1.30995693370341
+        ],
+        "within_assay_auc_drop": 0.06622725490294956,
+        "within_assay_roc_auc": 0.5831200514882006,
+        "within_assay_roc_auc_swapped": 0.516892796585251,
+        "z_cal_macro_spearman": 0.12649050251897115
+      },
+      "meta": {
+        "adapt_mode": "top4",
+        "best_epoch": 12,
+        "cfg": {
+          "ban_gate_bias": false,
+          "d_m": 768,
+          "d_msa": 23,
+          "d_p": 640,
+          "dropout": 0.25,
+          "factorized": true,
+          "g_dropout": 0.35,
+          "gate_aux_mode": "rep_only",
+          "hid": 256,
+          "interaction_mode": "ban_maxsim",
+          "maxsim_temp": 0.2,
+          "num_heads": 4,
+          "top_k": 64,
+          "use_full_prot_druggability": true,
+          "use_msa_input": false
+        },
+        "encoder_kind": "molformer",
+        "epoch_curve": [
+          {
+            "epoch": 1,
+            "iv_drop": 0.10043805654156787,
+            "iv_macro": 0.12574269743910055,
+            "iv_wauc": 0.5833732219281741,
+            "sec": 23.350207090377808
+          },
+          {
+            "epoch": 2,
+            "iv_drop": 0.09814084959394101,
+            "iv_macro": 0.1383343036556722,
+            "iv_wauc": 0.6077487073549355,
+            "sec": 23.334113836288452
+          },
+          {
+            "epoch": 3,
+            "iv_drop": 0.09588146559875753,
+            "iv_macro": 0.16012353097170348,
+            "iv_wauc": 0.6215951645243079,
+            "sec": 23.443543672561646
+          },
+          {
+            "epoch": 4,
+            "iv_drop": 0.11324157962265774,
+            "iv_macro": 0.15076789820696687,
+            "iv_wauc": 0.617458903412655,
+            "sec": 23.643028497695923
+          },
+          {
+            "epoch": 5,
+            "iv_drop": 0.12863089516983503,
+            "iv_macro": 0.17496728482814172,
+            "iv_wauc": 0.6327565116562751,
+            "sec": 23.650700330734253
+          },
+          {
+            "epoch": 6,
+            "iv_drop": 0.11312175765342511,
+            "iv_macro": 0.1675051457099958,
+            "iv_wauc": 0.6308786141789223,
+            "sec": 23.38891911506653
+          },
+          {
+            "epoch": 7,
+            "iv_drop": 0.10919765109066573,
+            "iv_macro": 0.17752209896898646,
+            "iv_wauc": 0.644357762546022,
+            "sec": 23.73920702934265
+          },
+          {
+            "epoch": 8,
+            "iv_drop": 0.13775036761540654,
+            "iv_macro": 0.17177622342076068,
+            "iv_wauc": 0.6544701284776866,
+            "sec": 23.715812921524048
+          },
+          {
+            "epoch": 9,
+            "iv_drop": 0.1479428498020246,
+            "iv_macro": 0.17230964710842803,
+            "iv_wauc": 0.6547680645263879,
+            "sec": 23.802865505218506
+          },
+          {
+            "epoch": 10,
+            "iv_drop": 0.1408926782927326,
+            "iv_macro": 0.1841736926035218,
+            "iv_wauc": 0.6452281015054472,
+            "sec": 23.672517776489258
+          },
+          {
+            "epoch": 11,
+            "iv_drop": 0.14171394855932906,
+            "iv_macro": 0.19198337029223425,
+            "iv_wauc": 0.6537427169992366,
+            "sec": 23.569011926651
+          },
+          {
+            "epoch": 12,
+            "iv_drop": 0.15664310305800144,
+            "iv_macro": 0.19501712189475892,
+            "iv_wauc": 0.6521933538598954,
+            "sec": 24.14723563194275
+          },
+          {
+            "epoch": 13,
+            "iv_drop": 0.14358247875808075,
+            "iv_macro": 0.18080796347537179,
+            "iv_wauc": 0.6540024549415197,
+            "sec": 23.87626600265503
+          },
+          {
+            "epoch": 14,
+            "iv_drop": 0.14133450189975075,
+            "iv_macro": 0.18749308480971189,
+            "iv_wauc": 0.657327879685906,
+            "sec": 23.485201120376587
+          },
+          {
+            "epoch": 15,
+            "iv_drop": 0.1522007338171199,
+            "iv_macro": 0.18972079900502636,
+            "iv_wauc": 0.6483027756693526,
+            "sec": 23.97336173057556
+          }
+        ],
+        "inner_val_macro": 0.19501712189475892,
+        "lrs": {
+          "head": 0.0005,
+          "mol": 5e-05,
+          "prot": 3e-05
+        },
+        "name": "4a_molformer_top4_K64_noaux",
+        "seconds": 363.330575466156,
+        "weights": {
+          "bce": 0.5,
+          "bce_mode": "soft",
+          "cons": 0.0,
+          "rank": 1.0,
+          "site": 0.0,
+          "xprot": 0.3
+        }
+      },
+      "pocket_diagnostics": {
+        "ban_within_assay_ligand_cosine": 0.986138777774677,
+        "cons_head_msa_pearson": 0.07791155085994382,
+        "gate_uniprot_site_auroc": 0.7366597996062855,
+        "site_head_uniprot_auroc": 0.3109377737567229
+      },
+      "ranking": {
+        "h_only_protein_drop": 0.11257238060965367,
+        "h_only_swap_macro": -0.006369152741774779,
+        "h_only_true_macro": 0.10620322786787889,
+        "protein_drop": 0.10241794248600553,
+        "swapped": {
+          "comparable_pairs": 2150746,
+          "defined_groups": 1080,
+          "eligible_groups": 1084,
+          "gap_pair_accuracy": 0.5096192345795953,
+          "gap_pairs": 874134,
+          "macro_spearman": 0.02407256003296562,
+          "pair_accuracy": 0.5045023912633105,
+          "weighted_spearman": 0.013910466384515303
+        },
+        "true": {
+          "comparable_pairs": 2150746,
+          "defined_groups": 1080,
+          "eligible_groups": 1084,
+          "gap_pair_accuracy": 0.5898649406155121,
+          "gap_pairs": 874134,
+          "macro_spearman": 0.12649050251897115,
+          "pair_accuracy": 0.5507742429835973,
+          "weighted_spearman": 0.1160138938489617
+        },
+        "z_act_macro_spearman": 0.12649050251897115
+      },
+      "slice_truncation": {
+        "gt1022_drop": 0.07993313107248637,
+        "gt1022_macro": 0.12009411188348475,
+        "le1022_macro": 0.1280619341283813
+      }
+    },
+    "4b_molformer_top4_K64_repaux": {
+      "binary": {
+        "balanced_acc_at_0_5": 0.5682473669000663,
+        "brier": 0.15859160698566038,
+        "f1_at_0_5": 0.879253325494231,
+        "global_pr_auc": 0.8976625909206388,
+        "global_roc_auc": 0.6123862141710438,
+        "log_loss": 0.4931691500947354,
+        "mixed_label_assays": 502,
+        "within_assay_auc_drop": 0.049871210180703174,
+        "within_assay_roc_auc": 0.569267653450866,
+        "within_assay_roc_auc_swapped": 0.5193964432701629
+      },
+      "binary_calibrated": {
+        "balanced_acc_at_0_5": 0.5430666472641537,
+        "brier": 0.13738035118234676,
+        "f1_at_0_5": 0.9040871163908923,
+        "global_pr_auc": 0.897220686314981,
+        "global_roc_auc": 0.6117541114200173,
+        "log_loss": 0.4425338392147972,
+        "mixed_label_assays": 502,
+        "platt_abc": [
+          0.9342885152724881,
+          0.9001558295632419,
+          0.8373518499091348
+        ],
+        "within_assay_auc_drop": 0.049871210180703174,
+        "within_assay_roc_auc": 0.569267653450866,
+        "within_assay_roc_auc_swapped": 0.5193964432701629,
+        "z_cal_macro_spearman": 0.11299933666729331
+      },
+      "meta": {
+        "adapt_mode": "top4",
+        "best_epoch": 5,
+        "cfg": {
+          "ban_gate_bias": false,
+          "d_m": 768,
+          "d_msa": 23,
+          "d_p": 640,
+          "dropout": 0.25,
+          "factorized": true,
+          "g_dropout": 0.35,
+          "gate_aux_mode": "rep_only",
+          "hid": 256,
+          "interaction_mode": "ban_maxsim",
+          "maxsim_temp": 0.2,
+          "num_heads": 4,
+          "top_k": 64,
+          "use_full_prot_druggability": true,
+          "use_msa_input": false
+        },
+        "encoder_kind": "molformer",
+        "epoch_curve": [
+          {
+            "epoch": 1,
+            "iv_drop": 0.09778709065970093,
+            "iv_macro": 0.1287613136097016,
+            "iv_wauc": 0.5828398762488208,
+            "sec": 23.60381054878235
+          },
+          {
+            "epoch": 2,
+            "iv_drop": 0.10495640618810859,
+            "iv_macro": 0.14176062644032297,
+            "iv_wauc": 0.6020194798084381,
+            "sec": 23.772459745407104
+          },
+          {
+            "epoch": 3,
+            "iv_drop": 0.08928166523863983,
+            "iv_macro": 0.1749572884813596,
+            "iv_wauc": 0.6274693189733977,
+            "sec": 23.72190284729004
+          },
+          {
+            "epoch": 4,
+            "iv_drop": 0.1286283503005995,
+            "iv_macro": 0.15470501966713987,
+            "iv_wauc": 0.6240080228730372,
+            "sec": 23.809633493423462
+          },
+          {
+            "epoch": 5,
+            "iv_drop": 0.13483220879580254,
+            "iv_macro": 0.19073768460431728,
+            "iv_wauc": 0.6433170906587491,
+            "sec": 23.76115345954895
+          },
+          {
+            "epoch": 6,
+            "iv_drop": 0.12765208612224824,
+            "iv_macro": 0.17531956315349342,
+            "iv_wauc": 0.6395062670886995,
+            "sec": 23.514731645584106
+          },
+          {
+            "epoch": 7,
+            "iv_drop": 0.13708790322435319,
+            "iv_macro": 0.18574605286517593,
+            "iv_wauc": 0.6515560268464636,
+            "sec": 23.819985151290894
+          },
+          {
+            "epoch": 8,
+            "iv_drop": 0.13556593681574042,
+            "iv_macro": 0.16702253741474987,
+            "iv_wauc": 0.6570678074268863,
+            "sec": 23.667800426483154
+          },
+          {
+            "epoch": 9,
+            "iv_drop": 0.1317998977795564,
+            "iv_macro": 0.17605143103243678,
+            "iv_wauc": 0.6527043191587784,
+            "sec": 23.722819566726685
+          }
+        ],
+        "inner_val_macro": 0.19073768460431728,
+        "lrs": {
+          "head": 0.0005,
+          "mol": 5e-05,
+          "prot": 3e-05
+        },
+        "name": "4b_molformer_top4_K64_repaux",
+        "seconds": 221.37958025932312,
+        "weights": {
+          "bce": 0.5,
+          "bce_mode": "soft",
+          "cons": 0.4,
+          "rank": 1.0,
+          "site": 0.25,
+          "xprot": 0.3
+        }
+      },
+      "pocket_diagnostics": {
+        "ban_within_assay_ligand_cosine": 0.9875718532947072,
+        "cons_head_msa_pearson": 0.8608771417800021,
+        "gate_uniprot_site_auroc": 0.9430450600958403,
+        "site_head_uniprot_auroc": 0.9998453632422193
+      },
+      "ranking": {
+        "h_only_protein_drop": 0.07629719094812008,
+        "h_only_swap_macro": 0.010623736233675003,
+        "h_only_true_macro": 0.08692092718179509,
+        "protein_drop": 0.07584209053031414,
+        "swapped": {
+          "comparable_pairs": 2150746,
+          "defined_groups": 1080,
+          "eligible_groups": 1084,
+          "gap_pair_accuracy": 0.5252707250833396,
+          "gap_pairs": 874134,
+          "macro_spearman": 0.037157241394298685,
+          "pair_accuracy": 0.5139114521194041,
+          "weighted_spearman": 0.041551206798487
+        },
+        "true": {
+          "comparable_pairs": 2150746,
+          "defined_groups": 1080,
+          "eligible_groups": 1084,
+          "gap_pair_accuracy": 0.5972699837782308,
+          "gap_pairs": 874134,
+          "macro_spearman": 0.11299933192461283,
+          "pair_accuracy": 0.5559061832499049,
+          "weighted_spearman": 0.13078902034784812
+        },
+        "z_act_macro_spearman": 0.11299933666729331
+      },
+      "slice_truncation": {
+        "gt1022_drop": 0.06826445901790675,
+        "gt1022_macro": 0.13647152065773557,
+        "le1022_macro": 0.10723280804900136
+      }
+    },
+    "4c_molformer_top4_K128_repaux": {
+      "binary": {
+        "balanced_acc_at_0_5": 0.5697607918286121,
+        "brier": 0.1700474328112485,
+        "f1_at_0_5": 0.8519975097559864,
+        "global_pr_auc": 0.9099916747691783,
+        "global_roc_auc": 0.6328172049330679,
+        "log_loss": 0.5159294027523869,
+        "mixed_label_assays": 502,
+        "within_assay_auc_drop": 0.0457883468322996,
+        "within_assay_roc_auc": 0.5772771423814401,
+        "within_assay_roc_auc_swapped": 0.5314887955491405
+      },
+      "binary_calibrated": {
+        "balanced_acc_at_0_5": 0.543356347005884,
+        "brier": 0.13701901100831881,
+        "f1_at_0_5": 0.9034988393817585,
+        "global_pr_auc": 0.908950025725441,
+        "global_roc_auc": 0.6308601525498052,
+        "log_loss": 0.4382053117044088,
+        "mixed_label_assays": 502,
+        "platt_abc": [
+          0.9172481860166272,
+          0.7619566559988534,
+          0.9223477449405332
+        ],
+        "within_assay_auc_drop": 0.0457883468322996,
+        "within_assay_roc_auc": 0.5772771423814401,
+        "within_assay_roc_auc_swapped": 0.5314887955491405,
+        "z_cal_macro_spearman": 0.1295743398365087
+      },
+      "meta": {
+        "adapt_mode": "top4",
+        "best_epoch": 7,
+        "cfg": {
+          "ban_gate_bias": false,
+          "d_m": 768,
+          "d_msa": 23,
+          "d_p": 640,
+          "dropout": 0.25,
+          "factorized": true,
+          "g_dropout": 0.35,
+          "gate_aux_mode": "rep_only",
+          "hid": 256,
+          "interaction_mode": "ban_maxsim",
+          "maxsim_temp": 0.2,
+          "num_heads": 4,
+          "top_k": 128,
+          "use_full_prot_druggability": true,
+          "use_msa_input": false
+        },
+        "encoder_kind": "molformer",
+        "epoch_curve": [
+          {
+            "epoch": 1,
+            "iv_drop": 0.08974581161661971,
+            "iv_macro": 0.1239641751046401,
+            "iv_wauc": 0.5864583678308851,
+            "sec": 24.540171146392822
+          },
+          {
+            "epoch": 2,
+            "iv_drop": 0.08993653969044839,
+            "iv_macro": 0.13948301613221878,
+            "iv_wauc": 0.601039695944223,
+            "sec": 24.690038204193115
+          },
+          {
+            "epoch": 3,
+            "iv_drop": 0.10709276350618509,
+            "iv_macro": 0.1818539596720261,
+            "iv_wauc": 0.6268658322013485,
+            "sec": 24.754191398620605
+          },
+          {
+            "epoch": 4,
+            "iv_drop": 0.12294518738467668,
+            "iv_macro": 0.1665261145135478,
+            "iv_wauc": 0.6185561127222883,
+            "sec": 24.82166624069214
+          },
+          {
+            "epoch": 5,
+            "iv_drop": 0.1494605239458531,
+            "iv_macro": 0.1935696728583502,
+            "iv_wauc": 0.6485492578339354,
+            "sec": 24.82440185546875
+          },
+          {
+            "epoch": 6,
+            "iv_drop": 0.13557504435524287,
+            "iv_macro": 0.18097741166150974,
+            "iv_wauc": 0.6435461041281039,
+            "sec": 24.50523853302002
+          },
+          {
+            "epoch": 7,
+            "iv_drop": 0.11942864227663168,
+            "iv_macro": 0.1945327621151158,
+            "iv_wauc": 0.6623000260098229,
+            "sec": 24.85236692428589
+          },
+          {
+            "epoch": 8,
+            "iv_drop": 0.12225723212606407,
+            "iv_macro": 0.17322177247003367,
+            "iv_wauc": 0.6568975085592549,
+            "sec": 24.655362606048584
+          },
+          {
+            "epoch": 9,
+            "iv_drop": 0.13180149083423434,
+            "iv_macro": 0.17267692768266973,
+            "iv_wauc": 0.6527496603228915,
+            "sec": 24.72516655921936
+          },
+          {
+            "epoch": 10,
+            "iv_drop": 0.1569099642442625,
+            "iv_macro": 0.1923310047428439,
+            "iv_wauc": 0.6583649861671129,
+            "sec": 24.5438814163208
+          },
+          {
+            "epoch": 11,
+            "iv_drop": 0.15275389689832683,
+            "iv_macro": 0.1870747594918596,
+            "iv_wauc": 0.6556041517467681,
+            "sec": 24.51193332672119
+          }
+        ],
+        "inner_val_macro": 0.1945327621151158,
+        "lrs": {
+          "head": 0.0005,
+          "mol": 5e-05,
+          "prot": 3e-05
+        },
+        "name": "4c_molformer_top4_K128_repaux",
+        "seconds": 279.47750091552734,
+        "weights": {
+          "bce": 0.5,
+          "bce_mode": "soft",
+          "cons": 0.4,
+          "rank": 1.0,
+          "site": 0.25,
+          "xprot": 0.3
+        }
+      },
+      "pocket_diagnostics": {
+        "ban_within_assay_ligand_cosine": 0.9889571258896276,
+        "cons_head_msa_pearson": 0.8741880131176831,
+        "gate_uniprot_site_auroc": 0.9610173820947168,
+        "site_head_uniprot_auroc": 0.9999402134477229
+      },
+      "ranking": {
+        "h_only_protein_drop": 0.10324683299499066,
+        "h_only_swap_macro": 0.012280142381514798,
+        "h_only_true_macro": 0.11552697537650546,
+        "protein_drop": 0.07755929014429827,
+        "swapped": {
+          "comparable_pairs": 2150746,
+          "defined_groups": 1080,
+          "eligible_groups": 1084,
+          "gap_pair_accuracy": 0.5392948907146959,
+          "gap_pairs": 874134,
+          "macro_spearman": 0.05201504969221043,
+          "pair_accuracy": 0.5200725701686764,
+          "weighted_spearman": 0.05367655833092932
+        },
+        "true": {
+          "comparable_pairs": 2150746,
+          "defined_groups": 1080,
+          "eligible_groups": 1084,
+          "gap_pair_accuracy": 0.6003049875648356,
+          "gap_pairs": 874134,
+          "macro_spearman": 0.1295743398365087,
+          "pair_accuracy": 0.5576337233685428,
+          "weighted_spearman": 0.1396645727792215
+        },
+        "z_act_macro_spearman": 0.1295743398365087
+      },
+      "slice_truncation": {
+        "gt1022_drop": 0.04937144286994721,
+        "gt1022_macro": 0.13579261781548263,
+        "le1022_macro": 0.12804666600776426
+      }
+    },
+    "4d_molformer_lora12_K64_repaux": {
+      "binary": {
+        "balanced_acc_at_0_5": 0.5759325468621421,
+        "brier": 0.1899347138975868,
+        "f1_at_0_5": 0.8216839386398714,
+        "global_pr_auc": 0.9059142631056298,
+        "global_roc_auc": 0.6282229152125077,
+        "log_loss": 0.5643994665024367,
+        "mixed_label_assays": 502,
+        "within_assay_auc_drop": 0.05246176762668331,
+        "within_assay_roc_auc": 0.5787293858283764,
+        "within_assay_roc_auc_swapped": 0.5262676182016931
+      },
+      "binary_calibrated": {
+        "balanced_acc_at_0_5": 0.5440631674816265,
+        "brier": 0.13953322213249766,
+        "f1_at_0_5": 0.9002473206924979,
+        "global_pr_auc": 0.9059152145490941,
+        "global_roc_auc": 0.6282263060960569,
+        "log_loss": 0.44492355684718915,
+        "mixed_label_assays": 502,
+        "platt_abc": [
+          0.8174797227584429,
+          0.8516128382009533,
+          1.127844116528332
+        ],
+        "within_assay_auc_drop": 0.05246176762668331,
+        "within_assay_roc_auc": 0.5787293858283764,
+        "within_assay_roc_auc_swapped": 0.5262676182016931,
+        "z_cal_macro_spearman": 0.1234063824398324
+      },
+      "meta": {
+        "adapt_mode": "lora12",
+        "best_epoch": 15,
+        "cfg": {
+          "ban_gate_bias": false,
+          "d_m": 768,
+          "d_msa": 23,
+          "d_p": 640,
+          "dropout": 0.25,
+          "factorized": true,
+          "g_dropout": 0.35,
+          "gate_aux_mode": "rep_only",
+          "hid": 256,
+          "interaction_mode": "ban_maxsim",
+          "maxsim_temp": 0.2,
+          "num_heads": 4,
+          "top_k": 64,
+          "use_full_prot_druggability": true,
+          "use_msa_input": false
+        },
+        "encoder_kind": "molformer",
+        "epoch_curve": [
+          {
+            "epoch": 1,
+            "iv_drop": 0.06899908284642078,
+            "iv_macro": 0.10556423713073172,
+            "iv_wauc": 0.5792154130162798,
+            "sec": 32.323097944259644
+          },
+          {
+            "epoch": 2,
+            "iv_drop": 0.10075200170777275,
+            "iv_macro": 0.12644671525012496,
+            "iv_wauc": 0.6049861680027785,
+            "sec": 32.69681739807129
+          },
+          {
+            "epoch": 3,
+            "iv_drop": 0.12456476829795682,
+            "iv_macro": 0.17375203276098541,
+            "iv_wauc": 0.6174808331816319,
+            "sec": 36.08142447471619
+          },
+          {
+            "epoch": 4,
+            "iv_drop": 0.12336395244429693,
+            "iv_macro": 0.16509591671314483,
+            "iv_wauc": 0.6184170029634175,
+            "sec": 36.87383151054382
+          },
+          {
+            "epoch": 5,
+            "iv_drop": 0.13421145356633712,
+            "iv_macro": 0.16727883895010565,
+            "iv_wauc": 0.6259788703756798,
+            "sec": 35.664987564086914
+          },
+          {
+            "epoch": 6,
+            "iv_drop": 0.14284330747557628,
+            "iv_macro": 0.1751919246955234,
+            "iv_wauc": 0.6394056452565057,
+            "sec": 32.41584515571594
+          },
+          {
+            "epoch": 7,
+            "iv_drop": 0.13368324520344782,
+            "iv_macro": 0.17889816992614477,
+            "iv_wauc": 0.639984339740252,
+            "sec": 32.99655079841614
+          },
+          {
+            "epoch": 8,
+            "iv_drop": 0.14846476542792214,
+            "iv_macro": 0.16694642293785003,
+            "iv_wauc": 0.6331818321177208,
+            "sec": 32.63363814353943
+          },
+          {
+            "epoch": 9,
+            "iv_drop": 0.17455870245875166,
+            "iv_macro": 0.1701434169647346,
+            "iv_wauc": 0.6333148774946654,
+            "sec": 32.740530252456665
+          },
+          {
+            "epoch": 10,
+            "iv_drop": 0.1712984798992761,
+            "iv_macro": 0.18156131530577774,
+            "iv_wauc": 0.6501768903480899,
+            "sec": 32.44951844215393
+          },
+          {
+            "epoch": 11,
+            "iv_drop": 0.16664206891909186,
+            "iv_macro": 0.18336151778829027,
+            "iv_wauc": 0.6481717253036462,
+            "sec": 32.54007816314697
+          },
+          {
+            "epoch": 12,
+            "iv_drop": 0.15607568034111075,
+            "iv_macro": 0.18326724937932093,
+            "iv_wauc": 0.6313529516275934,
+            "sec": 33.2526638507843
+          },
+          {
+            "epoch": 13,
+            "iv_drop": 0.17924059675197934,
+            "iv_macro": 0.1825024609797314,
+            "iv_wauc": 0.6460482694123908,
+            "sec": 32.89035654067993
+          },
+          {
+            "epoch": 14,
+            "iv_drop": 0.17541455921673363,
+            "iv_macro": 0.1855498416739273,
+            "iv_wauc": 0.6368496662969259,
+            "sec": 32.572673082351685
+          },
+          {
+            "epoch": 15,
+            "iv_drop": 0.17228234553236726,
+            "iv_macro": 0.18824755918201053,
+            "iv_wauc": 0.6403290398798389,
+            "sec": 33.89934802055359
+          }
+        ],
+        "inner_val_macro": 0.18824755918201053,
+        "lrs": {
+          "head": 0.0005,
+          "mol": 0.0001,
+          "prot": 3e-05
+        },
+        "name": "4d_molformer_lora12_K64_repaux",
+        "seconds": 511.7578101158142,
+        "weights": {
+          "bce": 0.5,
+          "bce_mode": "soft",
+          "cons": 0.4,
+          "rank": 1.0,
+          "site": 0.25,
+          "xprot": 0.3
+        }
+      },
+      "pocket_diagnostics": {
+        "ban_within_assay_ligand_cosine": 0.9863272330217194,
+        "cons_head_msa_pearson": 0.8925908708161051,
+        "gate_uniprot_site_auroc": 0.9628888440461932,
+        "site_head_uniprot_auroc": 0.9999828905568964
+      },
+      "ranking": {
+        "h_only_protein_drop": 0.10010100564357333,
+        "h_only_swap_macro": 0.005119622608337512,
+        "h_only_true_macro": 0.10522062825191084,
+        "protein_drop": 0.08760994662484359,
+        "swapped": {
+          "comparable_pairs": 2150746,
+          "defined_groups": 1080,
+          "eligible_groups": 1084,
+          "gap_pair_accuracy": 0.5138422713222458,
+          "gap_pairs": 874134,
+          "macro_spearman": 0.03579643581498881,
+          "pair_accuracy": 0.5050233732853624,
+          "weighted_spearman": 0.024480856027876172
+        },
+        "true": {
+          "comparable_pairs": 2150746,
+          "defined_groups": 1080,
+          "eligible_groups": 1084,
+          "gap_pair_accuracy": 0.5948115506318253,
+          "gap_pairs": 874134,
+          "macro_spearman": 0.1234063824398324,
+          "pair_accuracy": 0.5547523975402023,
+          "weighted_spearman": 0.131510608542991
+        },
+        "z_act_macro_spearman": 0.1234063824398324
+      },
+      "slice_truncation": {
+        "gt1022_drop": 0.07059317754574496,
+        "gt1022_macro": 0.15782943992485574,
+        "le1022_macro": 0.1149495067255187
+      }
+    },
+    "4e_selformer_top4_K64_repaux": {
+      "binary": {
+        "balanced_acc_at_0_5": 0.5646129574545052,
+        "brier": 0.21574340393039151,
+        "f1_at_0_5": 0.7791674199220997,
+        "global_pr_auc": 0.9044122247826147,
+        "global_roc_auc": 0.6174031656973383,
+        "log_loss": 0.6226817460131786,
+        "mixed_label_assays": 502,
+        "within_assay_auc_drop": 0.06664962932612628,
+        "within_assay_roc_auc": 0.5689696425082792,
+        "within_assay_roc_auc_swapped": 0.5023200131821529
+      },
+      "binary_calibrated": {
+        "balanced_acc_at_0_5": 0.5352102250542554,
+        "brier": 0.15267903135931915,
+        "f1_at_0_5": 0.8729147443502204,
+        "global_pr_auc": 0.904089545337388,
+        "global_roc_auc": 0.6166079088757612,
+        "log_loss": 0.4718298846817617,
+        "mixed_label_assays": 502,
+        "platt_abc": [
+          0.8991695295331977,
+          0.8403983035081007,
+          1.1797850176666447
+        ],
+        "within_assay_auc_drop": 0.06664962932612628,
+        "within_assay_roc_auc": 0.5689696425082792,
+        "within_assay_roc_auc_swapped": 0.5023200131821529,
+        "z_cal_macro_spearman": 0.10461521968526512
+      },
+      "meta": {
+        "adapt_mode": "top4",
+        "best_epoch": 7,
+        "cfg": {
+          "ban_gate_bias": false,
+          "d_m": 768,
+          "d_msa": 23,
+          "d_p": 640,
+          "dropout": 0.25,
+          "factorized": true,
+          "g_dropout": 0.35,
+          "gate_aux_mode": "rep_only",
+          "hid": 256,
+          "interaction_mode": "ban_maxsim",
+          "maxsim_temp": 0.2,
+          "num_heads": 4,
+          "top_k": 64,
+          "use_full_prot_druggability": true,
+          "use_msa_input": false
+        },
+        "encoder_kind": "selformer",
+        "epoch_curve": [
+          {
+            "epoch": 1,
+            "iv_drop": 0.051930689694578556,
+            "iv_macro": 0.08819146953472771,
+            "iv_wauc": 0.5798804233084984,
+            "sec": 31.886162042617798
+          },
+          {
+            "epoch": 2,
+            "iv_drop": 0.13389872915673748,
+            "iv_macro": 0.14991906590357426,
+            "iv_wauc": 0.6162925695668595,
+            "sec": 31.94220542907715
+          },
+          {
+            "epoch": 3,
+            "iv_drop": 0.11874815735899806,
+            "iv_macro": 0.16288419866903828,
+            "iv_wauc": 0.6095546180943303,
+            "sec": 32.08769154548645
+          },
+          {
+            "epoch": 4,
+            "iv_drop": 0.10704524171350316,
+            "iv_macro": 0.16560416732940028,
+            "iv_wauc": 0.624188455512043,
+            "sec": 31.989771366119385
+          },
+          {
+            "epoch": 5,
+            "iv_drop": 0.12495259013736862,
+            "iv_macro": 0.17969061580301693,
+            "iv_wauc": 0.6402872059008708,
+            "sec": 32.07113218307495
+          },
+          {
+            "epoch": 6,
+            "iv_drop": 0.1177703832820749,
+            "iv_macro": 0.20478359568985532,
+            "iv_wauc": 0.6461598812254657,
+            "sec": 31.307503700256348
+          },
+          {
+            "epoch": 7,
+            "iv_drop": 0.14999618540872608,
+            "iv_macro": 0.22647336826439743,
+            "iv_wauc": 0.6622802134947968,
+            "sec": 31.55775785446167
+          },
+          {
+            "epoch": 8,
+            "iv_drop": 0.14136384318700185,
+            "iv_macro": 0.206816318489089,
+            "iv_wauc": 0.6622738602670256,
+            "sec": 31.248241424560547
+          },
+          {
+            "epoch": 9,
+            "iv_drop": 0.1299672942988021,
+            "iv_macro": 0.21024212125180333,
+            "iv_wauc": 0.6598721458628414,
+            "sec": 31.588310718536377
+          },
+          {
+            "epoch": 10,
+            "iv_drop": 0.14770942578276736,
+            "iv_macro": 0.21970504874372304,
+            "iv_wauc": 0.6638386434270314,
+            "sec": 31.122093677520752
+          },
+          {
+            "epoch": 11,
+            "iv_drop": 0.1283672550022255,
+            "iv_macro": 0.21352338705563093,
+            "iv_wauc": 0.6664656240844871,
+            "sec": 31.39490056037903
+          }
+        ],
+        "inner_val_macro": 0.22647336826439743,
+        "lrs": {
+          "head": 0.0005,
+          "mol": 5e-05,
+          "prot": 3e-05
+        },
+        "name": "4e_selformer_top4_K64_repaux",
+        "seconds": 359.6004967689514,
+        "weights": {
+          "bce": 0.5,
+          "bce_mode": "soft",
+          "cons": 0.4,
+          "rank": 1.0,
+          "site": 0.25,
+          "xprot": 0.3
+        }
+      },
+      "pocket_diagnostics": {
+        "ban_within_assay_ligand_cosine": 0.988493235487687,
+        "cons_head_msa_pearson": 0.8748459327162894,
+        "gate_uniprot_site_auroc": 0.9614798822971373,
+        "site_head_uniprot_auroc": 0.9999192229965411
+      },
+      "ranking": {
+        "h_only_protein_drop": 0.12152088077082485,
+        "h_only_swap_macro": -0.033473915684119,
+        "h_only_true_macro": 0.08804696508670584,
+        "protein_drop": 0.09972403259473599,
+        "swapped": {
+          "comparable_pairs": 2150746,
+          "defined_groups": 1084,
+          "eligible_groups": 1084,
+          "gap_pair_accuracy": 0.47552491952034814,
+          "gap_pairs": 874134,
+          "macro_spearman": 0.004891152443328487,
+          "pair_accuracy": 0.48797115047523043,
+          "weighted_spearman": -0.0006490788968880826
+        },
+        "true": {
+          "comparable_pairs": 2150746,
+          "defined_groups": 1084,
+          "eligible_groups": 1084,
+          "gap_pair_accuracy": 0.5753585834666081,
+          "gap_pairs": 874134,
+          "macro_spearman": 0.10461518503806447,
+          "pair_accuracy": 0.5437648146271108,
+          "weighted_spearman": 0.10396901072395705
+        },
+        "z_act_macro_spearman": 0.10461518503806447
+      },
+      "slice_truncation": {
+        "gt1022_drop": 0.027385132589277064,
+        "gt1022_macro": 0.08029690179202448,
+        "le1022_macro": 0.11056213605001224
+      }
+    },
+    "4f_selformer_lora12_K64_repaux": {
+      "binary": {
+        "balanced_acc_at_0_5": 0.5531129914421985,
+        "brier": 0.16514803229393768,
+        "f1_at_0_5": 0.8602578290910179,
+        "global_pr_auc": 0.8958575180060953,
+        "global_roc_auc": 0.6066698232550578,
+        "log_loss": 0.5059030169705302,
+        "mixed_label_assays": 502,
+        "within_assay_auc_drop": 0.05404847621739328,
+        "within_assay_roc_auc": 0.5615493188252444,
+        "within_assay_roc_auc_swapped": 0.5075008426078511
+      },
+      "binary_calibrated": {
+        "balanced_acc_at_0_5": 0.5414092937862033,
+        "brier": 0.13982710393601594,
+        "f1_at_0_5": 0.8990684775652421,
+        "global_pr_auc": 0.8946115342432426,
+        "global_roc_auc": 0.6041354269471991,
+        "log_loss": 0.44753692754630436,
+        "mixed_label_assays": 502,
+        "platt_abc": [
+          0.9591301365167598,
+          0.8195466913779551,
+          0.8458417199748124
+        ],
+        "within_assay_auc_drop": 0.05404847621739328,
+        "within_assay_roc_auc": 0.5615493188252444,
+        "within_assay_roc_auc_swapped": 0.5075008426078511,
+        "z_cal_macro_spearman": 0.08725998615151821
+      },
+      "meta": {
+        "adapt_mode": "lora12",
+        "best_epoch": 6,
+        "cfg": {
+          "ban_gate_bias": false,
+          "d_m": 768,
+          "d_msa": 23,
+          "d_p": 640,
+          "dropout": 0.25,
+          "factorized": true,
+          "g_dropout": 0.35,
+          "gate_aux_mode": "rep_only",
+          "hid": 256,
+          "interaction_mode": "ban_maxsim",
+          "maxsim_temp": 0.2,
+          "num_heads": 4,
+          "top_k": 64,
+          "use_full_prot_druggability": true,
+          "use_msa_input": false
+        },
+        "encoder_kind": "selformer",
+        "epoch_curve": [
+          {
+            "epoch": 1,
+            "iv_drop": 0.06052305984424982,
+            "iv_macro": 0.09835369296283539,
+            "iv_wauc": 0.5727881238232699,
+            "sec": 51.98350167274475
+          },
+          {
+            "epoch": 2,
+            "iv_drop": 0.11592432959032896,
+            "iv_macro": 0.14236580163274024,
+            "iv_wauc": 0.6149945884404512,
+            "sec": 52.28654956817627
+          },
+          {
+            "epoch": 3,
+            "iv_drop": 0.1445281067779309,
+            "iv_macro": 0.16399353968140157,
+            "iv_wauc": 0.6113762329925277,
+            "sec": 52.61699199676514
+          },
+          {
+            "epoch": 4,
+            "iv_drop": 0.12559469030485687,
+            "iv_macro": 0.1407221569368476,
+            "iv_wauc": 0.6092454786524395,
+            "sec": 52.47955346107483
+          },
+          {
+            "epoch": 5,
+            "iv_drop": 0.1359920998257327,
+            "iv_macro": 0.17329299077037283,
+            "iv_wauc": 0.6327252383701713,
+            "sec": 52.49483799934387
+          },
+          {
+            "epoch": 6,
+            "iv_drop": 0.16451329555836977,
+            "iv_macro": 0.1916599635890202,
+            "iv_wauc": 0.6424326574076791,
+            "sec": 51.67026400566101
+          },
+          {
+            "epoch": 7,
+            "iv_drop": 0.16013493689340275,
+            "iv_macro": 0.18253476312051004,
+            "iv_wauc": 0.6403289412214129,
+            "sec": 52.810290813446045
+          },
+          {
+            "epoch": 8,
+            "iv_drop": 0.15981298047934805,
+            "iv_macro": 0.19015233582131683,
+            "iv_wauc": 0.6369977440120708,
+            "sec": 52.06979179382324
+          },
+          {
+            "epoch": 9,
+            "iv_drop": 0.15258225665757646,
+            "iv_macro": 0.17629838414956336,
+            "iv_wauc": 0.6377517279404407,
+            "sec": 52.53955030441284
+          },
+          {
+            "epoch": 10,
+            "iv_drop": 0.14985520756303414,
+            "iv_macro": 0.18640604694133178,
+            "iv_wauc": 0.6526565342931702,
+            "sec": 51.630064725875854
+          }
+        ],
+        "inner_val_macro": 0.1916599635890202,
+        "lrs": {
+          "head": 0.0005,
+          "mol": 0.0001,
+          "prot": 3e-05
+        },
+        "name": "4f_selformer_lora12_K64_repaux",
+        "seconds": 536.8105247020721,
+        "weights": {
+          "bce": 0.5,
+          "bce_mode": "soft",
+          "cons": 0.4,
+          "rank": 1.0,
+          "site": 0.25,
+          "xprot": 0.3
+        }
+      },
+      "pocket_diagnostics": {
+        "ban_within_assay_ligand_cosine": 0.9952317382159986,
+        "cons_head_msa_pearson": 0.8681461617829782,
+        "gate_uniprot_site_auroc": 0.9938345252631141,
+        "site_head_uniprot_auroc": 0.9998795844344973
+      },
+      "ranking": {
+        "h_only_protein_drop": 0.07822978164591383,
+        "h_only_swap_macro": -0.01195267024105243,
+        "h_only_true_macro": 0.06627711140486141,
+        "protein_drop": 0.06969661504084901,
+        "swapped": {
+          "comparable_pairs": 2150746,
+          "defined_groups": 1084,
+          "eligible_groups": 1084,
+          "gap_pair_accuracy": 0.4944201918698964,
+          "gap_pairs": 874134,
+          "macro_spearman": 0.0175633711106692,
+          "pair_accuracy": 0.496554683816685,
+          "weighted_spearman": 0.02518336348809824
+        },
+        "true": {
+          "comparable_pairs": 2150746,
+          "defined_groups": 1084,
+          "eligible_groups": 1084,
+          "gap_pair_accuracy": 0.5811723374219513,
+          "gap_pairs": 874134,
+          "macro_spearman": 0.08725998615151821,
+          "pair_accuracy": 0.5427270351775616,
+          "weighted_spearman": 0.09488583893637094
+        },
+        "z_act_macro_spearman": 0.08725975653861875
+      },
+      "slice_truncation": {
+        "gt1022_drop": 0.00793081992371411,
+        "gt1022_macro": 0.10124628518812621,
+        "le1022_macro": 0.08383968569824897
+      }
+    }
+  },
+  "best_arm_by_inner_val": "4e_selformer_top4_K64_repaux",
+  "total_elapsed_seconds": 2301.468281507492
+}

@@ -1,0 +1,266 @@
+{
+  "elapsed_seconds": 1987.6,
+  "n_parsed": 130,
+  "n_requested": 130,
+  "per_assay_breakdown": [
+    {
+      "2D_XGB": 0.476,
+      "7a_fixed": 0.0,
+      "Boltz2_3D": 0.071,
+      "M012": 0.262,
+      "MW": 0.39,
+      "group_id": "CHEMBL2007625__CHEMBL5736807",
+      "n": 8,
+      "plen": 414,
+      "span": 0.79
+    },
+    {
+      "2D_XGB": 0.302,
+      "7a_fixed": -0.189,
+      "Boltz2_3D": 0.498,
+      "M012": -0.204,
+      "MW": 0.142,
+      "group_id": "CHEMBL2063__CHEMBL5732604",
+      "n": 12,
+      "plen": 394,
+      "span": 1.05
+    },
+    {
+      "2D_XGB": 0.311,
+      "7a_fixed": -0.18,
+      "Boltz2_3D": 0.419,
+      "M012": 0.311,
+      "MW": 0.589,
+      "group_id": "CHEMBL217__CHEMBL5511884",
+      "n": 8,
+      "plen": 443,
+      "span": 2.03
+    },
+    {
+      "2D_XGB": 0.464,
+      "7a_fixed": 0.2,
+      "Boltz2_3D": -0.536,
+      "M012": 0.765,
+      "MW": 0.018,
+      "group_id": "CHEMBL224__CHEMBL5511881",
+      "n": 11,
+      "plen": 471,
+      "span": 1.63
+    },
+    {
+      "2D_XGB": 0.116,
+      "7a_fixed": 0.231,
+      "Boltz2_3D": 0.309,
+      "M012": 0.27,
+      "MW": -0.251,
+      "group_id": "CHEMBL255__CHEMBL5738255",
+      "n": 15,
+      "plen": 332,
+      "span": 1.0
+    },
+    {
+      "2D_XGB": -0.283,
+      "7a_fixed": 0.067,
+      "Boltz2_3D": 0.6,
+      "M012": 0.317,
+      "MW": 0.008,
+      "group_id": "CHEMBL259__CHEMBL5320097",
+      "n": 9,
+      "plen": 332,
+      "span": 3.72
+    },
+    {
+      "2D_XGB": -0.407,
+      "7a_fixed": 0.477,
+      "Boltz2_3D": -0.464,
+      "M012": 0.481,
+      "MW": -0.167,
+      "group_id": "CHEMBL260__CHEMBL5736382",
+      "n": 14,
+      "plen": 360,
+      "span": 1.23
+    },
+    {
+      "2D_XGB": 0.812,
+      "7a_fixed": 0.647,
+      "Boltz2_3D": -0.203,
+      "M012": -0.292,
+      "MW": 0.14,
+      "group_id": "CHEMBL267__CHEMBL5732659",
+      "n": 8,
+      "plen": 536,
+      "span": 1.02
+    },
+    {
+      "2D_XGB": 0.161,
+      "7a_fixed": -0.379,
+      "Boltz2_3D": -0.136,
+      "M012": 0.021,
+      "MW": -0.237,
+      "group_id": "CHEMBL270__CHEMBL6111626",
+      "n": 15,
+      "plen": 398,
+      "span": 1.24
+    },
+    {
+      "2D_XGB": 0.69,
+      "7a_fixed": 0.571,
+      "Boltz2_3D": 0.357,
+      "M012": 0.429,
+      "MW": 0.429,
+      "group_id": "CHEMBL3234__CHEMBL5735067",
+      "n": 8,
+      "plen": 526,
+      "span": 1.68
+    },
+    {
+      "2D_XGB": 0.676,
+      "7a_fixed": 0.418,
+      "Boltz2_3D": 0.929,
+      "M012": 0.538,
+      "MW": 0.361,
+      "group_id": "CHEMBL3421__CHEMBL5737614",
+      "n": 13,
+      "plen": 535,
+      "span": 2.03
+    },
+    {
+      "2D_XGB": 0.137,
+      "7a_fixed": 0.274,
+      "Boltz2_3D": 0.137,
+      "M012": 0.0,
+      "MW": 0.275,
+      "group_id": "CHEMBL3778__CHEMBL5732126",
+      "n": 9,
+      "plen": 460,
+      "span": 0.74
+    }
+  ],
+  "post_chembl34_boltz2_head_to_head": {
+    "2D_XGB_MultiFP_RDKit": {
+      "gap_pair_acc": 0.651,
+      "global_auc": 0.4389,
+      "macro_spearman": 0.2879,
+      "n_assays": 12,
+      "pair_acc": 0.5952,
+      "weighted_spearman": 0.2536,
+      "within_assay_auc": 0.3981
+    },
+    "7a_fixed_h_only": {
+      "gap_pair_acc": 0.6198,
+      "global_auc": 0.7282,
+      "macro_spearman": 0.1158,
+      "n_assays": 12,
+      "pair_acc": 0.5484,
+      "weighted_spearman": 0.1184,
+      "within_assay_auc": 0.689
+    },
+    "7a_fixed_seq": {
+      "gap_pair_acc": 0.6458,
+      "global_auc": 0.7282,
+      "macro_spearman": 0.1781,
+      "n_assays": 12,
+      "pair_acc": 0.5588,
+      "weighted_spearman": 0.1631,
+      "within_assay_auc": 0.6786
+    },
+    "Blend_7a_+_2D_XGB": {
+      "gap_pair_acc": 0.7031,
+      "global_auc": 0.5611,
+      "macro_spearman": 0.2953,
+      "n_assays": 12,
+      "pair_acc": 0.6021,
+      "weighted_spearman": 0.2687,
+      "within_assay_auc": 0.5067
+    },
+    "Blend_Boltz2_+_7a_+_2D": {
+      "gap_pair_acc": 0.6927,
+      "global_auc": 0.4922,
+      "macro_spearman": 0.1967,
+      "n_assays": 12,
+      "pair_acc": 0.564,
+      "weighted_spearman": 0.1722,
+      "within_assay_auc": 0.3936
+    },
+    "Boltz2_3D_affinity": {
+      "gap_pair_acc": 0.6719,
+      "global_auc": 0.517,
+      "macro_spearman": 0.1651,
+      "n_assays": 12,
+      "pair_acc": 0.564,
+      "weighted_spearman": 0.1542,
+      "within_assay_auc": 0.5439
+    },
+    "Boltz2_3D_bin_prob": {
+      "gap_pair_acc": 0.7396,
+      "global_auc": 0.4986,
+      "macro_spearman": 0.1641,
+      "n_assays": 12,
+      "pair_acc": 0.5692,
+      "weighted_spearman": 0.1749,
+      "within_assay_auc": 0.5216
+    },
+    "M012_ep6": {
+      "gap_pair_acc": 0.7292,
+      "global_auc": 0.5813,
+      "macro_spearman": 0.2417,
+      "n_assays": 12,
+      "pair_acc": 0.6151,
+      "weighted_spearman": 0.2509,
+      "within_assay_auc": 0.8385
+    },
+    "MW_zero_ML": {
+      "gap_pair_acc": 0.5703,
+      "global_auc": 0.7043,
+      "macro_spearman": 0.1414,
+      "n_assays": 12,
+      "pair_acc": 0.5199,
+      "weighted_spearman": 0.0913,
+      "within_assay_auc": 0.6071
+    }
+  },
+  "val_sub_1084_blends": {
+    "2D_XGB_PerTarget+Global": {
+      "gap_pair_acc": 0.6464,
+      "macro_spearman": 0.2104,
+      "weighted_spearman": 0.2232,
+      "within_assay_auc": 0.644
+    },
+    "7a_fixed_h_only": {
+      "gap_pair_acc": 0.6218,
+      "macro_spearman": 0.1525,
+      "weighted_spearman": 0.1713,
+      "within_assay_auc": 0.6006
+    },
+    "7a_fixed_seq_only": {
+      "gap_pair_acc": 0.6401,
+      "macro_spearman": 0.1808,
+      "weighted_spearman": 0.201,
+      "within_assay_auc": 0.6132
+    },
+    "Blend_7a_+_2D_XGB_+_M012": {
+      "gap_pair_acc": 0.6858,
+      "macro_spearman": 0.2516,
+      "weighted_spearman": 0.275,
+      "within_assay_auc": 0.6628
+    },
+    "Blend_7a_fixed_+_2D_XGB": {
+      "gap_pair_acc": 0.6725,
+      "macro_spearman": 0.2328,
+      "weighted_spearman": 0.2538,
+      "within_assay_auc": 0.6499
+    },
+    "Blend_7a_h_+_2D_XGB": {
+      "gap_pair_acc": 0.6652,
+      "macro_spearman": 0.2198,
+      "weighted_spearman": 0.2413,
+      "within_assay_auc": 0.6438
+    },
+    "M012_ep6": {
+      "gap_pair_acc": 0.6482,
+      "macro_spearman": 0.1964,
+      "weighted_spearman": 0.2214,
+      "within_assay_auc": 0.6286
+    }
+  }
+}

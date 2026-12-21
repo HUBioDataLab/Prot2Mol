@@ -1,0 +1,85 @@
+{
+  "results": {
+    "mmp2_analog_bin": {
+      "test_full": {
+        "gap_pair_acc": 0.6522,
+        "global_auc": 0.5581,
+        "macro_spearman": 0.2133,
+        "weighted_spearman": 0.23,
+        "within_assay_auc": 0.6379
+      },
+      "val_full": {
+        "gap_pair_acc": 0.6581,
+        "global_auc": 0.5604,
+        "macro_spearman": 0.1988,
+        "weighted_spearman": 0.2176,
+        "within_assay_auc": 0.6312
+      }
+    },
+    "mmp2_analog_reg": {
+      "test_full": {
+        "gap_pair_acc": 0.6511,
+        "global_auc": 0.5593,
+        "macro_spearman": 0.2124,
+        "weighted_spearman": 0.2285,
+        "within_assay_auc": 0.6389
+      },
+      "val_full": {
+        "gap_pair_acc": 0.6569,
+        "global_auc": 0.561,
+        "macro_spearman": 0.2003,
+        "weighted_spearman": 0.2184,
+        "within_assay_auc": 0.6355
+      }
+    },
+    "mmp2_dkl_bin": {
+      "test_full": {
+        "gap_pair_acc": 0.6352,
+        "global_auc": 0.5522,
+        "macro_spearman": 0.1868,
+        "weighted_spearman": 0.186,
+        "within_assay_auc": 0.6275
+      },
+      "val_full": {
+        "gap_pair_acc": 0.6369,
+        "global_auc": 0.5562,
+        "macro_spearman": 0.1808,
+        "weighted_spearman": 0.1917,
+        "within_assay_auc": 0.6209
+      }
+    },
+    "mmp2_dkl_reg": {
+      "test_full": {
+        "gap_pair_acc": 0.6341,
+        "global_auc": 0.5535,
+        "macro_spearman": 0.1882,
+        "weighted_spearman": 0.1871,
+        "within_assay_auc": 0.6312
+      },
+      "val_full": {
+        "gap_pair_acc": 0.6365,
+        "global_auc": 0.5573,
+        "macro_spearman": 0.1801,
+        "weighted_spearman": 0.1914,
+        "within_assay_auc": 0.6226
+      }
+    },
+    "mmp2_ns_reg": {
+      "test_full": {
+        "gap_pair_acc": 0.652,
+        "global_auc": 0.5588,
+        "macro_spearman": 0.2171,
+        "weighted_spearman": 0.2342,
+        "within_assay_auc": 0.6431
+      },
+      "val_full": {
+        "gap_pair_acc": 0.662,
+        "global_auc": 0.5602,
+        "macro_spearman": 0.2092,
+        "weighted_spearman": 0.2276,
+        "within_assay_auc": 0.6444
+      }
+    }
+  },
+  "seconds": 632.3
+}

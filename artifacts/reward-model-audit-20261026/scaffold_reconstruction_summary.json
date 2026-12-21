@@ -1,0 +1,194 @@
+{
+  "seed": 42,
+  "balance_restarts": 64,
+  "scaffold_definition": "bemis_murcko_no_chirality",
+  "acyclic_policy": "pooled_single_node",
+  "source_rows": 1957400,
+  "source_assays": 164312,
+  "source_targets": 7873,
+  "source_molecules": 1001148,
+  "scaffold_counts": {
+    "unique_molecules": 1001092,
+    "unparseable_molecules": 0,
+    "acyclic_molecules": 4136,
+    "distinct_scaffolds": 339350
+  },
+  "components_total": 8636,
+  "giant_component_id": 8635,
+  "giant_component_rows": 1661628,
+  "components_forced_to_train_for_target_coverage": 569,
+  "split_stats": {
+    "train": {
+      "rows": 1683487,
+      "row_fraction": 0.8600628384591805,
+      "assays": 145454,
+      "molecules": 839318,
+      "scaffolds": 274669,
+      "targets": 7873,
+      "components": 570,
+      "positive_rate": 0.674273101009987,
+      "activity_type_counts": {
+        "IC50": 1031761,
+        "Ki": 387627,
+        "Potency": 103067,
+        "EC50": 79143,
+        "Kd": 55124,
+        "AC50": 13074,
+        "IC50|Ki": 9199,
+        "ED50|Kd": 3068,
+        "ED50": 435,
+        "Kd|Ki": 325,
+        "IC50|Kd": 199,
+        "EC50|IC50": 125,
+        "EC50|IC50|Ki": 120,
+        "EC50|Ki": 114,
+        "IC50|Kd|Ki": 36,
+        "XC50": 33,
+        "EC50|Kd": 33,
+        "AC50|Ki": 2,
+        "AC50|ED50": 1,
+        "ED50|IC50": 1
+      },
+      "overlength_rows": 295959,
+      "assay_size_median": 3.0,
+      "assay_size_mean": 11.574016527561978,
+      "ranking_eligible": 72202,
+      "acyclic_rows": 9550,
+      "pchembl_mean": 6.708174532978277
+    },
+    "val": {
+      "rows": 136957,
+      "row_fraction": 0.0699688362113007,
+      "assays": 9376,
+      "molecules": 80175,
+      "scaffolds": 31622,
+      "targets": 1714,
+      "components": 4032,
+      "positive_rate": 0.789795337222632,
+      "activity_type_counts": {
+        "IC50": 101792,
+        "Ki": 22870,
+        "EC50": 8515,
+        "Kd": 3397,
+        "IC50|Ki": 279,
+        "EC50|Ki": 54,
+        "IC50|Kd": 25,
+        "AC50": 21,
+        "EC50|IC50": 2,
+        "Kd|Ki": 1,
+        "ED50": 1
+      },
+      "overlength_rows": 39074,
+      "assay_size_median": 2.0,
+      "assay_size_mean": 14.607188566552901,
+      "ranking_eligible": 3981,
+      "acyclic_rows": 0,
+      "pchembl_mean": 7.053897427659777
+    },
+    "test": {
+      "rows": 136956,
+      "row_fraction": 0.06996832532951874,
+      "assays": 9482,
+      "molecules": 81655,
+      "scaffolds": 33059,
+      "targets": 1756,
+      "components": 4034,
+      "positive_rate": 0.7898011040042058,
+      "activity_type_counts": {
+        "IC50": 101429,
+        "Ki": 24315,
+        "EC50": 7770,
+        "Kd": 2990,
+        "IC50|Ki": 340,
+        "EC50|IC50": 57,
+        "AC50": 37,
+        "Kd|Ki": 12,
+        "ED50": 4,
+        "EC50|Ki": 2
+      },
+      "overlength_rows": 36220,
+      "assay_size_median": 2.0,
+      "assay_size_mean": 14.443788230331153,
+      "ranking_eligible": 3959,
+      "acyclic_rows": 0,
+      "pchembl_mean": 7.0690096089254935
+    }
+  },
+  "leakage_checks": {
+    "assays_spanning_multiple_splits": 0,
+    "scaffolds_spanning_multiple_splits": 0,
+    "assay_integrity_holds": true,
+    "scaffold_disjointness_holds": true,
+    "val_targets_absent_from_train": 0,
+    "val_rows_with_target_absent_from_train": 0,
+    "test_targets_absent_from_train": 0,
+    "test_rows_with_target_absent_from_train": 0
+  },
+  "lookup_baselines": [
+    {
+      "label_mode": "raw",
+      "split": "val",
+      "baseline": "target_prior",
+      "auroc": 0.7026839805033329,
+      "auprc": 0.8813138508955891,
+      "accuracy": 0.8078447980022927
+    },
+    {
+      "label_mode": "raw",
+      "split": "val",
+      "baseline": "molecule_prior",
+      "auroc": 0.5,
+      "auprc": 0.789795337222632,
+      "accuracy": 0.789795337222632
+    },
+    {
+      "label_mode": "raw",
+      "split": "test",
+      "baseline": "target_prior",
+      "auroc": 0.6963168324098525,
+      "auprc": 0.8800606096473235,
+      "accuracy": 0.790443646134525
+    },
+    {
+      "label_mode": "raw",
+      "split": "test",
+      "baseline": "molecule_prior",
+      "auroc": 0.5,
+      "auprc": 0.7898011040042058,
+      "accuracy": 0.7898011040042058
+    },
+    {
+      "label_mode": "median_within_split",
+      "split": "val",
+      "baseline": "target_prior",
+      "auroc": 0.7021495269897388,
+      "auprc": 0.8825445091576596,
+      "accuracy": 0.8095387603408369
+    },
+    {
+      "label_mode": "median_within_split",
+      "split": "val",
+      "baseline": "molecule_prior",
+      "auroc": 0.5,
+      "auprc": 0.793044532225443,
+      "accuracy": 0.793044532225443
+    },
+    {
+      "label_mode": "median_within_split",
+      "split": "test",
+      "baseline": "target_prior",
+      "auroc": 0.6950163838194175,
+      "auprc": 0.8804680624407246,
+      "accuracy": 0.7874353807062122
+    },
+    {
+      "label_mode": "median_within_split",
+      "split": "test",
+      "baseline": "molecule_prior",
+      "auroc": 0.5,
+      "auprc": 0.7901442799147171,
+      "accuracy": 0.7901442799147171
+    }
+  ],
+  "elapsed_seconds": 59.532110929489136
+}

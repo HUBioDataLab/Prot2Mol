@@ -1,0 +1,13 @@
+{
+  "disk_mb": 5.083828,
+  "elapsed_seconds": 3320.5574486255646,
+  "median_msa_depth": 512.0,
+  "min_msa_depth": 512,
+  "n_proteins": 160,
+  "n_with_msa_depth_ge5": 160,
+  "sanity_targets_checked": 120,
+  "sanity_uniprot_site_auroc_jsd_mean": 0.8189979015281198,
+  "sanity_uniprot_site_auroc_jsd_median": 0.8408859610913895,
+  "sanity_uniprot_site_auroc_shannon_mean": 0.8276998648820683,
+  "total_residues": 110518
+}

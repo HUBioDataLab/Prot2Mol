@@ -1,0 +1,112 @@
+{
+  "audit_date": "2026-10-26",
+  "local_commit": "b0f0ee8975d72f7ae423dd2e21dc8dbe7362ea75",
+  "scope": {
+    "wandb_runs_reviewed": 42,
+    "runs_with_metric_histories": 18,
+    "local_source_modified": false,
+    "model_training_performed": false,
+    "checkpoint_inference_performed": false,
+    "cpu_unique_tests_passed": 251,
+    "cpu_test_executions_passed_in_overlapping_suites": 270
+  },
+  "conclusion": "Concrete evaluation and data flaws coexist with a real scaffold generalization gap. Fusion models fit training substantially better than scaffold validation; pure unscaled cosine has a separate score-range limitation. Current evidence does not show a material ranking benefit from adding contrastive to the fusion baseline.",
+  "key_findings": [
+    {
+      "finding": "Checkpoint selection distorts comparisons",
+      "evidence": "Random ranking+classification maximum validation Spearman0.4870346 vs restored minimum-loss summary0.3848188; tri ranking-emphasis maximum0.4870233. Scaffold maxima baseline0.1947262 vs tri0.1968858\u20130.2084976. Peaks are descriptive validation observations, not unbiased test estimates."
+    },
+    {
+      "finding": "Cross-split label harmonization leaks held-out outcomes",
+      "evidence": "Current harmonizer pools all splits. Applied to available raw random data, held-out outcomes change5289 training row labels vs train-only medians. Exact target-compound pairs repeat in33.83% of validation rows."
+    },
+    {
+      "finding": "Known positives remain contrastive negatives",
+      "evidence": "Local epoch0 length-bucketed B12 sample:21.32% active query lists affected;1.243% P-to-M and1.105% M-to-P negative slots. Stronger all-measurements>6 criterion still18.80% active queries. Counts are denominator exposure, not gradient mass; latest unpushed source not verified."
+    },
+    {
+      "finding": "Current scaffold protocol combines chemical and assay shifts",
+      "evidence": "Assay-scaffold graph giant component1661628/1957400 rows; reconstructed allocation86/7/7%, strong class/type/length shifts. Reconstruction is not exact historical artifact:3981 local eligible validation assays vs3969 logged."
+    },
+    {
+      "finding": "Contrastive ablations change data exposure",
+      "evidence": "Baseline1790 random/1972 scaffold updates per epoch versus contrastive3206/3506. Sampler changes when contrastive enabled."
+    },
+    {
+      "finding": "Shared latent geometry not directly established by fused-head metrics",
+      "evidence": "Local fusion_contrastive has separate retrieval projections with zero direct ranking/classification gradients; newer mlp_contrastive source unavailable."
+    },
+    {
+      "finding": "Unscaled cosine restricts softmax separation",
+      "evidence": "Local plain cosine temp1 limits logit gap2; probability bound exp(2)/(exp(2)+K). Completed plain-cosine live configs match these settings; latest fixed-score-scale implementation unavailable and ongoing."
+    },
+    {
+      "finding": "Protein truncation affects a substantial fraction of examples",
+      "evidence": "18.66% of local random training rows exceed1022 residues; reconstruction17.58% train versus28.53% validation. Current model retains N-terminal context."
+    },
+    {
+      "finding": "Local reproducibility and inference defects",
+      "evidence": "Random modules initialize before Trainer seeding; contrastive-enabled unlabeled scoring requires training metadata; diagnostic filters and W&B custom-setting omissions reduce observability; cache checks lack content/tokenizer fingerprints."
+    }
+  ],
+  "limitations": [
+    "Latest mlp_contrastive and cosine_fixed_score_scale code is unpushed and not archived in W&B; user authorized proceeding with available code.",
+    "Local median and historical scaffold artifacts absent; raw-data analyses and scaffold reconstruction are identified separately.",
+    "No trained checkpoints or GPU scientific validation; tests use CPU synthetic encoders and local dependencies differ from logged training environment.",
+    "All peak metrics are validation observations across single runs. Killed tri runs do not contain final selected-checkpoint test metrics."
+  ],
+  "proposed_next_steps": [
+    "Freeze exact source, data hashes, tokenizer revision, initialization and sampling before controlled experiments.",
+    "Repair label isolation and separate unseen-pair, scaffold-only, joint assay-scaffold and protein-cold evaluation questions.",
+    "Choose task-aligned checkpoint criteria prospectively; report per-target ranking, precision-recall and early enrichment as well as global classification.",
+    "Run matched loss ablations and frozen-feature/fingerprint baselines; separately test shared-score versus auxiliary retrieval geometry.",
+    "Test measured same-target negatives and multi-positive training-only interaction masks; evaluate latent retrieval directly before adding model depth."
+  ],
+  "artifact_files": [
+    "run_snapshot_sanitized.json",
+    "training_eval_history_audit.json",
+    "training_eval_confirmed_findings.json",
+    "loss_architecture_audit.json",
+    "data_audit_summary.json",
+    "data_tests.json",
+    "sampler_audit_summary.json",
+    "scaffold_reconstruction_summary.json",
+    "contrastive_negative_audit_summary.json",
+    "data_audit.py",
+    "sampler_audit.py",
+    "scaffold_reconstruction.py",
+    "contrastive_negative_audit.py",
+    "histories/",
+    "figures/validation_trajectories.png",
+    "figures/validation_trajectories.svg",
+    "figures/validation_trajectories.pdf"
+  ],
+  "reproduction": "Run the audit Python scripts with the repository .venv from any working directory. They read current source datasets and write into artifacts/reward-model-audit-20261026/recomputed, preserving the audited snapshot. The sampler requires the existing local SELFormer tokenizer cache. Scripts have been syntax-checked after changing output locations; original calculations were executed from /tmp.",
+  "literature": [
+    {
+      "source": "LigUnity joint ranking and contrastive implementation",
+      "url": "https://github.com/IDEA-XL/LigUnity/blob/main/unimol/losses/contras_rank_loss.py",
+      "relevance": "Shared scores and scale13 comparison; released masks have similar batch-local limitation."
+    },
+    {
+      "source": "ConPLex",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10268324/",
+      "relevance": "Independent coembedding and protein-anchored contrastive specificity; public benchmark claims do not substitute for matched local evaluation."
+    },
+    {
+      "source": "DataSAIL",
+      "url": "https://doi.org/10.1038/s41467-025-58606-8",
+      "relevance": "Similarity-aware one- and two-entity evaluation; split design depends on intended generalization."
+    },
+    {
+      "source": "Scaffold Splits Overestimate Virtual Screening Performance",
+      "url": "https://arxiv.org/abs/2406.00873",
+      "relevance": "Exact Bemis-Murcko separation does not ensure low molecular similarity."
+    },
+    {
+      "source": "ChEMBL activity documentation",
+      "url": "https://chembl.gitbook.io/chembl-interface-documentation/frequently-asked-questions/chembl-data-questions",
+      "relevance": "pChEMBL joins roughly comparable endpoint types, not identical physical observables."
+    }
+  ]
+}

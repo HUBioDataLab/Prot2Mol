@@ -1,0 +1,389 @@
+{
+  "anchor_m012_ep6_full1p68M": {
+    "binary": {
+      "balanced_acc_at_0_5": 0.5924949495549557,
+      "brier": 0.128242426606193,
+      "f1_at_0_5": 0.8994431990744088,
+      "global_pr_auc": 0.9340291061637719,
+      "global_roc_auc": 0.7151657424449932,
+      "log_loss": 0.4093779811321236,
+      "mixed_label_assays": 502,
+      "within_assay_auc_drop": 0.03399312315891889,
+      "within_assay_roc_auc": 0.6128809815450901,
+      "within_assay_roc_auc_swapped": 0.5788878583861712
+    },
+    "ranking": {
+      "protein_drop": 0.07275934830749617,
+      "swapped": {
+        "comparable_pairs": 2150746,
+        "defined_groups": 1083,
+        "eligible_groups": 1084,
+        "gap_pair_accuracy": 0.603595672974624,
+        "gap_pairs": 874134,
+        "macro_spearman": 0.12367572851367645,
+        "pair_accuracy": 0.560403692486235,
+        "weighted_spearman": 0.14512939760539553
+      },
+      "true": {
+        "comparable_pairs": 2150746,
+        "defined_groups": 1084,
+        "eligible_groups": 1084,
+        "gap_pair_accuracy": 0.6482421459410114,
+        "gap_pairs": 874134,
+        "macro_spearman": 0.19643507682117262,
+        "pair_accuracy": 0.5898678877003607,
+        "weighted_spearman": 0.2213644452550541
+      },
+      "z_act_macro_spearman": 0.149271014414485
+    },
+    "slice_large_mols_gt128": {
+      "macro_spearman": -0.06886778435660793,
+      "n_groups": 23,
+      "protein_drop": -0.08577413962761603
+    },
+    "slice_truncation": {
+      "gt1022_drop": 0.0789677636451796,
+      "gt1022_macro": 0.22731766050852031,
+      "le1022_drop": 0.07124803768769378,
+      "le1022_macro": 0.18888284912265935
+    }
+  },
+  "arms": {
+    "5b_frozen_molformer_esmtop4_K128": {
+      "binary": {
+        "balanced_acc_at_0_5": 0.5474767778363019,
+        "brier": 0.1722086909742361,
+        "f1_at_0_5": 0.8578015299172168,
+        "global_pr_auc": 0.8969833592956127,
+        "global_roc_auc": 0.6014060890069606,
+        "log_loss": 0.5250671271354647,
+        "mixed_label_assays": 502,
+        "within_assay_auc_drop": 0.06019195867990568,
+        "within_assay_roc_auc": 0.5905776616799144,
+        "within_assay_roc_auc_swapped": 0.5303857030000088
+      },
+      "binary_calibrated": {
+        "balanced_acc_at_0_5": 0.5115993951294611,
+        "brier": 0.12487808449527273,
+        "f1_at_0_5": 0.9219862038760539,
+        "global_pr_auc": 0.9060186737278904,
+        "global_roc_auc": 0.6236081277323228,
+        "log_loss": 0.4130990764800703,
+        "mixed_label_assays": 502,
+        "platt_abc": [
+          0.44192634663754343,
+          1.3066013265217404,
+          1.5993668521025262
+        ],
+        "within_assay_auc_drop": 0.06019195867990568,
+        "within_assay_roc_auc": 0.5905776616799144,
+        "within_assay_roc_auc_swapped": 0.5303857030000088,
+        "z_cal_macro_spearman": 0.1477074884150543
+      },
+      "meta": {
+        "adapt_mode": "frozen",
+        "best_epoch": 4,
+        "cfg": {
+          "ban_gate_bias": false,
+          "d_m": 768,
+          "d_msa": 23,
+          "d_p": 640,
+          "dropout": 0.25,
+          "factorized": true,
+          "g_dropout": 0.25,
+          "gate_aux_mode": "rep_only",
+          "hid": 256,
+          "interaction_mode": "ban_maxsim",
+          "maxsim_temp": 0.2,
+          "num_heads": 4,
+          "top_k": 128,
+          "use_full_prot_druggability": true,
+          "use_msa_input": false
+        },
+        "epoch_curve": [
+          {
+            "epoch": 1,
+            "iv_drop": 0.045399204766398596,
+            "iv_macro": 0.09021024951510162,
+            "iv_wauc": 0.5580116579581923,
+            "sec": 147.42045497894287
+          },
+          {
+            "epoch": 2,
+            "iv_drop": 0.06005580711065536,
+            "iv_macro": 0.10891358741974308,
+            "iv_wauc": 0.5837185520134073,
+            "sec": 149.34888458251953
+          },
+          {
+            "epoch": 3,
+            "iv_drop": 0.08097966657877598,
+            "iv_macro": 0.12095675741331155,
+            "iv_wauc": 0.588423382863501,
+            "sec": 149.50959086418152
+          },
+          {
+            "epoch": 4,
+            "iv_drop": 0.0931538539788789,
+            "iv_macro": 0.12869863180764252,
+            "iv_wauc": 0.5832959830247159,
+            "sec": 149.17240357398987
+          },
+          {
+            "epoch": 5,
+            "iv_drop": 0.07950633821888116,
+            "iv_macro": 0.11414238774924958,
+            "iv_wauc": 0.5782825512949602,
+            "sec": 149.31372165679932
+          },
+          {
+            "epoch": 6,
+            "iv_drop": 0.09346877049250583,
+            "iv_macro": 0.1169773280926545,
+            "iv_wauc": 0.5875477766911847,
+            "sec": 149.88858723640442
+          },
+          {
+            "epoch": 7,
+            "iv_drop": 0.10157843652294052,
+            "iv_macro": 0.11613271567694755,
+            "iv_wauc": 0.5836260700973013,
+            "sec": 149.80403232574463
+          }
+        ],
+        "inner_val_macro": 0.12869863180764252,
+        "name": "5b_frozen_molformer_esmtop4_K128",
+        "seconds": 1054.8161039352417
+      },
+      "pocket_diagnostics": {
+        "cons_head_msa_pearson": 0.9335350717340181,
+        "gate_uniprot_site_auroc": 0.6847038847788163,
+        "site_head_uniprot_auroc": 0.9999815450004804
+      },
+      "ranking": {
+        "h_only_protein_drop": 0.10575359378216877,
+        "h_only_swap_macro": 0.018050270018602974,
+        "h_only_true_macro": 0.12380386380077174,
+        "protein_drop": 0.09870996799444826,
+        "swapped": {
+          "comparable_pairs": 2150746,
+          "defined_groups": 1080,
+          "eligible_groups": 1084,
+          "gap_pair_accuracy": 0.529123681266259,
+          "gap_pairs": 874134,
+          "macro_spearman": 0.048997516683532055,
+          "pair_accuracy": 0.5141113827481255,
+          "weighted_spearman": 0.03908885460813714
+        },
+        "true": {
+          "comparable_pairs": 2150746,
+          "defined_groups": 1080,
+          "eligible_groups": 1084,
+          "gap_pair_accuracy": 0.6263244536878785,
+          "gap_pairs": 874134,
+          "macro_spearman": 0.1477074846779803,
+          "pair_accuracy": 0.5728219417820607,
+          "weighted_spearman": 0.15946286047365857
+        },
+        "z_act_macro_spearman": 0.1477074884150543
+      },
+      "slice_large_mols_gt128": {
+        "macro_spearman": -0.05545971335236171,
+        "n_groups": 23,
+        "protein_drop": -0.1529322463895223
+      },
+      "slice_truncation": {
+        "gt1022_drop": 0.05721972589240261,
+        "gt1022_macro": 0.14174918638917722,
+        "le1022_drop": 0.10890307245550448,
+        "le1022_macro": 0.14917128806381086
+      }
+    },
+    "5c_lora12_molformer_esmtop4_K128": {
+      "binary": {
+        "balanced_acc_at_0_5": 0.5579026670271693,
+        "brier": 0.19089502162674038,
+        "f1_at_0_5": 0.8255977058071756,
+        "global_pr_auc": 0.912133473590122,
+        "global_roc_auc": 0.6284269228583456,
+        "log_loss": 0.5663801805044859,
+        "mixed_label_assays": 502,
+        "within_assay_auc_drop": 0.07417884967518096,
+        "within_assay_roc_auc": 0.5994089288599266,
+        "within_assay_roc_auc_swapped": 0.5252300791847456
+      },
+      "binary_calibrated": {
+        "balanced_acc_at_0_5": 0.5086365909139777,
+        "brier": 0.12559463523299083,
+        "f1_at_0_5": 0.9180030506657872,
+        "global_pr_auc": 0.9155086756887831,
+        "global_roc_auc": 0.6389591412201009,
+        "log_loss": 0.41158819027760113,
+        "mixed_label_assays": 502,
+        "platt_abc": [
+          0.49966439126653245,
+          1.1741850578056523,
+          1.6939030119314582
+        ],
+        "within_assay_auc_drop": 0.07417884967518096,
+        "within_assay_roc_auc": 0.5994089288599266,
+        "within_assay_roc_auc_swapped": 0.5252300791847456,
+        "z_cal_macro_spearman": 0.1650838146276601
+      },
+      "meta": {
+        "adapt_mode": "lora12",
+        "best_epoch": 12,
+        "cfg": {
+          "ban_gate_bias": false,
+          "d_m": 768,
+          "d_msa": 23,
+          "d_p": 640,
+          "dropout": 0.25,
+          "factorized": true,
+          "g_dropout": 0.25,
+          "gate_aux_mode": "rep_only",
+          "hid": 256,
+          "interaction_mode": "ban_maxsim",
+          "maxsim_temp": 0.2,
+          "num_heads": 4,
+          "top_k": 128,
+          "use_full_prot_druggability": true,
+          "use_msa_input": false
+        },
+        "epoch_curve": [
+          {
+            "epoch": 1,
+            "iv_drop": 0.05099228733600705,
+            "iv_macro": 0.09598509102305504,
+            "iv_wauc": 0.5525238150733999,
+            "sec": 236.89470529556274
+          },
+          {
+            "epoch": 2,
+            "iv_drop": 0.0847741081819369,
+            "iv_macro": 0.12559860134436288,
+            "iv_wauc": 0.5795135804172306,
+            "sec": 236.91329526901245
+          },
+          {
+            "epoch": 3,
+            "iv_drop": 0.08905843480288955,
+            "iv_macro": 0.14149884584693298,
+            "iv_wauc": 0.5909983762687027,
+            "sec": 237.87088751792908
+          },
+          {
+            "epoch": 4,
+            "iv_drop": 0.08940429054845495,
+            "iv_macro": 0.11518890507317689,
+            "iv_wauc": 0.5751684147793044,
+            "sec": 236.01535415649414
+          },
+          {
+            "epoch": 5,
+            "iv_drop": 0.11579220547478158,
+            "iv_macro": 0.13906030121272694,
+            "iv_wauc": 0.5881128758141989,
+            "sec": 234.58069229125977
+          },
+          {
+            "epoch": 6,
+            "iv_drop": 0.11113980064989623,
+            "iv_macro": 0.1450428917092362,
+            "iv_wauc": 0.5851678659609068,
+            "sec": 236.02114081382751
+          },
+          {
+            "epoch": 7,
+            "iv_drop": 0.11557091243224052,
+            "iv_macro": 0.13555167912598812,
+            "iv_wauc": 0.5863950005860004,
+            "sec": 236.38514971733093
+          },
+          {
+            "epoch": 8,
+            "iv_drop": 0.12867586572411704,
+            "iv_macro": 0.14404881178139398,
+            "iv_wauc": 0.5751016871326553,
+            "sec": 235.62002635002136
+          },
+          {
+            "epoch": 9,
+            "iv_drop": 0.13022716513075056,
+            "iv_macro": 0.15071509745412986,
+            "iv_wauc": 0.5863504163096406,
+            "sec": 237.3100130558014
+          },
+          {
+            "epoch": 10,
+            "iv_drop": 0.1329179038296093,
+            "iv_macro": 0.1428750864900031,
+            "iv_wauc": 0.5803774159363265,
+            "sec": 236.09020256996155
+          },
+          {
+            "epoch": 11,
+            "iv_drop": 0.1403229488277513,
+            "iv_macro": 0.15498057598404277,
+            "iv_wauc": 0.5900264588601891,
+            "sec": 237.3018181324005
+          },
+          {
+            "epoch": 12,
+            "iv_drop": 0.13339790959609796,
+            "iv_macro": 0.1597888740850955,
+            "iv_wauc": 0.5964473058475898,
+            "sec": 236.56388139724731
+          }
+        ],
+        "inner_val_macro": 0.1597888740850955,
+        "name": "5c_lora12_molformer_esmtop4_K128",
+        "seconds": 2849.6869988441467
+      },
+      "pocket_diagnostics": {
+        "cons_head_msa_pearson": 0.9571697799965081,
+        "gate_uniprot_site_auroc": 0.9075469506021789,
+        "site_head_uniprot_auroc": 0.9999914617486338
+      },
+      "ranking": {
+        "h_only_protein_drop": 0.14963909240289328,
+        "h_only_swap_macro": 0.0029592202877163653,
+        "h_only_true_macro": 0.15259831269060964,
+        "protein_drop": 0.13024366073507937,
+        "swapped": {
+          "comparable_pairs": 2150746,
+          "defined_groups": 1080,
+          "eligible_groups": 1084,
+          "gap_pair_accuracy": 0.49832519956894483,
+          "gap_pairs": 874134,
+          "macro_spearman": 0.03484371775787907,
+          "pair_accuracy": 0.49865325798583376,
+          "weighted_spearman": 0.014437394448322118
+        },
+        "true": {
+          "comparable_pairs": 2150746,
+          "defined_groups": 1080,
+          "eligible_groups": 1084,
+          "gap_pair_accuracy": 0.6217147485396975,
+          "gap_pairs": 874134,
+          "macro_spearman": 0.16508737849295843,
+          "pair_accuracy": 0.5698287942881214,
+          "weighted_spearman": 0.16435420216042904
+        },
+        "z_act_macro_spearman": 0.16508737849295843
+      },
+      "slice_large_mols_gt128": {
+        "macro_spearman": -0.1432074651146628,
+        "n_groups": 23,
+        "protein_drop": -0.24777244869589443
+      },
+      "slice_truncation": {
+        "gt1022_drop": 0.12038294787951452,
+        "gt1022_macro": 0.15229009504917534,
+        "le1022_drop": 0.13266618880686173,
+        "le1022_macro": 0.16823134778191554
+      }
+    }
+  },
+  "total_elapsed_seconds": 3942.316710472107
+}

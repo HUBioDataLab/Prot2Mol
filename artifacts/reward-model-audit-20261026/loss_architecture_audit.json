@@ -1,0 +1,215 @@
+{
+  "audit_date": "2026-10-26",
+  "local_repository": "/Users/atabeyunlu/Prot2Mol",
+  "local_commit": "b0f0ee8",
+  "scope": "Read-only local reward-model architecture and loss audit plus live W&B config/summary interpretation. No repository implementation changes.",
+  "provenance_limit": "Live mlp_contrastive and cosine_fixed_score_scale implementations are absent from local b0f0ee8. Local architecture conclusions cannot be assigned to these live modes without actual source.",
+  "validation": {
+    "command": "PYTHONDONTWRITEBYTECODE=1 .venv/bin/python -m pytest -q -p no:cacheprovider RewardModel/tests/test_reward_model_forward.py RewardModel/tests/test_reward_model_backward.py RewardModel/tests/test_reward_model_fusion.py RewardModel/tests/test_reward_model_listwise.py",
+    "passed": 121,
+    "warnings": 9,
+    "duration_seconds": 12.03,
+    "torch": "2.13.0",
+    "transformers": "5.14.1",
+    "environment": "CPU synthetic encoders; not GPU or trained checkpoint qualification"
+  },
+  "findings": [
+    {
+      "id": "LA1",
+      "priority": "high",
+      "finding": "Unscaled cosine logits severely bound contrastive separation",
+      "status": "confirmed local mathematics plus live old-run config",
+      "locations": [
+        "RewardModel/reward_model/model/core.py:609-650",
+        "RewardModel/reward_model/model/core.py:491-495"
+      ],
+      "affected_live_runs": [
+        "r4w5f3l4",
+        "6fskrjpp"
+      ],
+      "config": {
+        "pair_scoring_mode": "cosine",
+        "ranking_temperature": 1,
+        "cosine_marginal_biases": false,
+        "cosine_classification_mlp": false,
+        "classification_loss_weight": 0
+      },
+      "formula": "p_positive <= exp(2)/(exp(2)+K) for K unmasked negatives",
+      "bound_with_368_negatives": 0.019683728065272434,
+      "qualification": "The newer scaled runs apparently address scaling but use unverified new source. Reduced cross-entropy under changed scale is not itself proof of improved generalization."
+    },
+    {
+      "id": "LA2",
+      "priority": "high",
+      "finding": "fusion_contrastive has separate retrieval and fusion projection paths; ranking/classification do not directly train contrastive projections",
+      "status": "confirmed local only",
+      "locations": [
+        "RewardModel/reward_model/model/core.py:111-119",
+        "RewardModel/reward_model/model/core.py:591-606",
+        "RewardModel/reward_model/model/core.py:753-778",
+        "RewardModel/tests/test_reward_model_forward.py:338-349"
+      ],
+      "probe": {
+        "ranking_gradient_to_contrastive_protein_projection_abs": 0,
+        "classification_gradient_to_contrastive_protein_projection_abs": 0,
+        "contrastive_gradient_to_contrastive_protein_projection_abs": 3.3785925805568695
+      },
+      "qualification": "Shared encoder gradients can still transfer information. Does not establish architecture of live mlp_contrastive."
+    },
+    {
+      "id": "LA3",
+      "priority": "medium",
+      "finding": "Contrastive-enabled models demand supervised metadata for plain inference, including eval mode",
+      "status": "confirmed local reproduced defect",
+      "locations": [
+        "RewardModel/reward_model/model/core.py:840-849",
+        "RewardModel/reward_model/training/trainer.py:1023-1031"
+      ],
+      "probe_error": "ValueError: contrastive learning requires pchembl_values and contrastive_group_ids",
+      "qualification": "Also blocks protein shuffle diagnostic when enabled. Current configs disable shuffle; not identified as cause of existing reported metrics."
+    },
+    {
+      "id": "LA4",
+      "priority": "medium historical",
+      "finding": "Projection dropout occurs after deduplicating encoder rows, so ranking and contrastive use different protein views within one assay",
+      "status": "confirmed local reproduced configuration-specific discrepancy",
+      "locations": [
+        "RewardModel/reward_model/model/core.py:685-725",
+        "RewardModel/reward_model/model/core.py:461-482"
+      ],
+      "affected_local_config": "RewardModel/configs/reward_train_simple_cosine_scale10_contrastive_lr1e4_4gpu.yaml",
+      "probe": {
+        "torch_seed": 123,
+        "dropout": 0.15,
+        "same_protein_normalized_embedding_max_distance": 0.7726024985313416,
+        "ranking_contrastive_positive_cosine_max_difference": 0.2723371982574463
+      },
+      "qualification": "Dropout-zero current configurations unaffected."
+    },
+    {
+      "id": "LA5",
+      "priority": "scientific hypothesis",
+      "finding": "Cross-target negatives mask only same-target and sampled-query-assay molecule duplicates, not global known positives",
+      "status": "confirmed objective behavior; dataset prevalence unmeasured by this reviewer",
+      "locations": [
+        "RewardModel/reward_model/model/losses.py:128-146"
+      ],
+      "probe": {
+        "zero_2x2_score_gradient": [
+          [
+            -0.5,
+            0.5
+          ],
+          [
+            0.5,
+            -0.5
+          ]
+        ]
+      },
+      "qualification": "A globally known active cross-target edge absent from sampled query assay can be repelled. This limitation is shared with LigUnity code, not a transcription bug."
+    },
+    {
+      "id": "LA6",
+      "priority": "scientific hypothesis",
+      "finding": "Same-target-only microbatches have no contrastive signal",
+      "status": "confirmed synthetic loss behavior; actual frequency unmeasured",
+      "locations": [
+        "RewardModel/reward_model/model/losses.py:128-197"
+      ],
+      "probe": {
+        "groups": 12,
+        "ligands_per_group": 16,
+        "pchembl": 8,
+        "strict_active_only": true,
+        "active_threshold": 6,
+        "same_target_loss": 0.0,
+        "same_target_gradient_norm": 0.0
+      },
+      "qualification": "Length bucketing and small per-device negative pools make logging effective target diversity useful. No claim actual training batches are all degenerate."
+    },
+    {
+      "id": "LA7",
+      "priority": "scientific measurement",
+      "finding": "Equal coefficients do not imply balanced objectives because losses normalize over different populations",
+      "status": "confirmed mathematical behavior",
+      "locations": [
+        "RewardModel/reward_model/model/losses.py:153-197",
+        "RewardModel/reward_model/model/losses.py:245-356",
+        "RewardModel/reward_model/model/core.py:542-556"
+      ],
+      "zero_ranking_score_probe": [
+        {
+          "list_size": 3,
+          "loss": 1.279345989227295,
+          "gradient_norm": 0.7749940156936646
+        },
+        {
+          "list_size": 8,
+          "loss": 3.0884084701538086,
+          "gradient_norm": 0.6891247630119324
+        },
+        {
+          "list_size": 16,
+          "loss": 4.420148849487305,
+          "gradient_norm": 0.6092729568481445
+        }
+      ],
+      "qualification": "Log all three shared-parameter gradient norms and pairwise cosines, together with eligible lists and negatives."
+    },
+    {
+      "id": "LA8",
+      "priority": "high conditional",
+      "finding": "Identical protein encoder inputs assigned different target IDs create impossible contrastive identity discrimination when co-batched",
+      "status": "confirmed mathematical contradiction and synthetic probe; data reviewer independently found aliases; co-batch prevalence unknown",
+      "locations": [
+        "RewardModel/reward_model/model/losses.py:133-145",
+        "RewardModel/reward_model/model/core.py:479-489"
+      ],
+      "probe": {
+        "groups": 2,
+        "ligands_per_group": 1,
+        "identical_protein_embeddings": true,
+        "distinct_ligand_ids": true,
+        "distinct_target_ids_bidirectional_min_loss": 1.3862943649291992,
+        "distinct_target_ids_p2m": 0.6931471824645996,
+        "distinct_target_ids_m2p": 0.6931471824645996,
+        "canonical_same_target_ids_loss": 0.0
+      },
+      "explanation": "Identical protein embedding rows cannot discriminate two target identities or simultaneously rank two different ligands first in opposite query rows. Masking should be audited against actual encoder-input equivalence in addition to IDs."
+    }
+  ],
+  "primary_sources": [
+    {
+      "url": "https://raw.githubusercontent.com/IDEA-XL/LigUnity/main/unimol/losses/contras_rank_loss.py",
+      "support": "Lines 64-79 scale cosine logits by exp(logit_scale).detach() for both ranking and contrastive."
+    },
+    {
+      "url": "https://raw.githubusercontent.com/IDEA-XL/LigUnity/main/unimol/models/protein_ranking.py",
+      "support": "Initializes logit_scale to log(13); sequence-based variant exists (line81 in source fetched2026-10-26)."
+    },
+    {
+      "url": "https://proceedings.mlr.press/v139/radford21a/radford21a.pdf",
+      "support": "Figure 3 scales normalized embedding dot products before symmetric cross entropy."
+    },
+    {
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12546767/",
+      "support": "LigUnity joint retrieval/ranking and differences in pocket/3D and screening refinement setup."
+    }
+  ],
+  "no_error_found_within_tested_scope": [
+    "Ranking affinity direction",
+    "Plackett-Luce weaker-ligand denominator",
+    "Near-affinity exclusion",
+    "Tie permutation invariance",
+    "BCEWithLogits use",
+    "Attention dimensions and masks",
+    "Low-precision loss promotion",
+    "Deduplicated encoder gradient propagation",
+    "Frozen-encoder eval behavior"
+  ],
+  "subsequent_data_measurement": {
+    "evidence": "contrastive_negative_audit_summary.json",
+    "known_positive_contamination": "Measured over12821 local epoch0 batches:21.32% active query lists affected,1.243% protein-to-molecule negative slots,1.105% molecule-to-protein slots. Stricter all-measurements-active criterion still18.80% active lists affected.",
+    "alias_priority": "Only one active unmasked exact-sequence alias cell in one bucketed batch; deprioritize as a broad-failure cause."
+  }
+}
