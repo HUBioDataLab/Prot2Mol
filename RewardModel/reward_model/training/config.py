@@ -27,6 +27,10 @@ class RewardTrainingDataConfig:
     tokenized_dataset_dir: str
     val2_parquet_path: Optional[str] = None
     val2_tokenized_dataset_dir: Optional[str] = None
+    # JSONL table mapping protein_accession -> SaProt structure-aware sequence,
+    # produced by prepare_saprot_structure_sequences.py. Required by, and only
+    # meaningful for, model.protein_input_representation == "structure_aware".
+    protein_structure_sequence_path: Optional[str] = None
     tokenization_batch_size: int = 64
     tokenization_num_proc: int = 1
     ranking_max_ligands: int = 16
@@ -66,6 +70,12 @@ class RewardTrainingDataConfig:
             raise ValueError("ranking_min_pchembl_span must be >= 0")
         if self.max_classification_only_per_item < 0:
             raise ValueError("max_classification_only_per_item must be >= 0")
+        if self.protein_structure_sequence_path is not None and not str(
+            self.protein_structure_sequence_path
+        ).strip():
+            raise ValueError(
+                "protein_structure_sequence_path must be a non-empty path when provided"
+            )
 
 
 @dataclass(eq=True)
@@ -251,7 +261,30 @@ def load_reward_training_config(config_path: str) -> RewardTrainingConfigBundle:
             data_section["val2_tokenized_dataset_dir"],
             base_dir,
         )
+    if data_section.get("protein_structure_sequence_path") is not None:
+        data_section["protein_structure_sequence_path"] = _resolve_path(
+            data_section["protein_structure_sequence_path"],
+            base_dir,
+        )
     data_config = RewardTrainingDataConfig(**data_section)
+
+    # Cross-section checks. Keeping these here rather than in either dataclass
+    # means a structure-aware run cannot silently fall back to plain sequences,
+    # and a plain-sequence run cannot silently ignore a structure table that was
+    # pointed at it.
+    if model_config.protein_input_representation == "structure_aware":
+        if data_config.protein_structure_sequence_path is None:
+            raise ValueError(
+                "model.protein_input_representation is 'structure_aware', so "
+                "data.protein_structure_sequence_path must point at the JSONL "
+                "table built by prepare_saprot_structure_sequences.py"
+            )
+    elif data_config.protein_structure_sequence_path is not None:
+        raise ValueError(
+            "data.protein_structure_sequence_path is only used when "
+            "model.protein_input_representation is 'structure_aware'; "
+            f"got {model_config.protein_input_representation!r}"
+        )
 
     training_section: Dict[str, Any] = dict(payload["training"])
     # Accepted but ignored for compatibility with pre-cosine training YAMLs.

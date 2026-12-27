@@ -29,6 +29,12 @@ _CONTRASTIVE_PAIR_SCORING_MODES = {
 }
 _VALID_PROJECTION_TYPES = {"linear", "nonlinear"}
 _VALID_MOLECULE_INPUT_REPRESENTATIONS = {"selfies", "smiles"}
+# "sequence"        - plain amino acids, what ESM2 consumes.
+# "structure_aware" - SaProt's one-token-per-residue form, each amino
+#   acid followed by its lowercase foldseek 3Di letter ("MdKvT#"), with
+#   "#" marking residues whose structure is unknown or low-confidence.
+#   Requires data.protein_structure_sequence_path.
+_VALID_PROTEIN_INPUT_REPRESENTATIONS = {"sequence", "structure_aware"}
 
 
 @dataclass(eq=True)
@@ -39,6 +45,7 @@ class RewardModelConfig:
     molecule_tokenizer_name_or_path: Optional[str] = None
     protein_hidden_dropout_prob: Optional[float] = None
     protein_attention_probs_dropout_prob: Optional[float] = None
+    protein_input_representation: str = "sequence"
     molecule_input_representation: str = "selfies"
     molecule_trust_remote_code: bool = False
     molecule_deterministic_eval: bool = False
@@ -114,6 +121,14 @@ class RewardModelConfig:
             raise ValueError("protein_model_name_or_path must be provided")
         if not self.molecule_model_name_or_path:
             raise ValueError("molecule_model_name_or_path must be provided")
+        if (
+            self.protein_input_representation
+            not in _VALID_PROTEIN_INPUT_REPRESENTATIONS
+        ):
+            raise ValueError(
+                "protein_input_representation must be one of "
+                f"{sorted(_VALID_PROTEIN_INPUT_REPRESENTATIONS)}"
+            )
         if (
             self.molecule_input_representation
             not in _VALID_MOLECULE_INPUT_REPRESENTATIONS

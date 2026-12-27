@@ -13,5 +13,5 @@ analysis/
 !RewardModel/reward_model/analysis/*.py
 *.ipynb
 prot2mol_env/
-wandb/
+wandb
 outputs/

@@ -26,6 +26,7 @@ from ..model import (
 _WARM_START_ARCHITECTURE_FIELDS = (
     "protein_model_name_or_path",
     "molecule_model_name_or_path",
+    "protein_input_representation",
     "molecule_input_representation",
     "molecule_trust_remote_code",
     "molecule_deterministic_eval",

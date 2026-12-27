@@ -17,6 +17,7 @@ from torch.utils.data import Dataset as TorchDataset
 from ..model import RewardModelConfig
 from ..model.losses import MIN_LISTWISE_LIGANDS
 from ..model.encoders import load_tokenizer
+from ..data_processing.saprot_structure import load_structure_sequence_map
 from .config import RewardTrainingDataConfig
 
 PAIR_RULE_LOWER_PCHEMBL = 5.0
@@ -36,6 +37,15 @@ BASE_SOURCE_PARQUET_COLUMNS = (
 MOLECULE_INPUT_COLUMNS = {
     "selfies": "compound_selfies",
     "smiles": "smiles",
+}
+
+# "structure_aware" (SaProt) needs the UniProt accession so each row can be
+# joined against the prepared structure-aware sequence table. Plain "sequence"
+# (ESM2) reads protein_sequence straight out of the parquet and needs nothing
+# extra.
+PROTEIN_INPUT_EXTRA_COLUMNS = {
+    "sequence": (),
+    "structure_aware": ("protein_accession",),
 }
 
 # Backward-compatible public constant for the default SELFormer/SELFIES path.
@@ -174,6 +184,7 @@ def _load_split_parquet_rows(
     path: str,
     *,
     molecule_input_representation: str = "selfies",
+    protein_input_representation: str = "sequence",
 ) -> List[Dict[str, Any]]:
     try:
         import pandas as pd
@@ -185,7 +196,11 @@ def _load_split_parquet_rows(
 
     resolved_path = os.path.abspath(path)
     molecule_input_column = MOLECULE_INPUT_COLUMNS[molecule_input_representation]
-    required_columns = BASE_SOURCE_PARQUET_COLUMNS + (molecule_input_column,)
+    required_columns = (
+        BASE_SOURCE_PARQUET_COLUMNS
+        + (molecule_input_column,)
+        + PROTEIN_INPUT_EXTRA_COLUMNS[protein_input_representation]
+    )
     try:
         import pyarrow.parquet as parquet
 
@@ -229,13 +244,35 @@ def _prepare_split_rows(
     *,
     activity_threshold: float = 6.0,
     molecule_input_representation: str = "selfies",
+    protein_input_representation: str = "sequence",
+    protein_structure_sequences: Mapping[str, str] | None = None,
     enforce_binary_label_threshold: bool = True,
 ) -> List[Dict[str, Any]]:
     molecule_input_column = MOLECULE_INPUT_COLUMNS[molecule_input_representation]
+    use_structure_aware = protein_input_representation == "structure_aware"
+    if use_structure_aware and not protein_structure_sequences:
+        raise ValueError(
+            "protein_input_representation='structure_aware' requires a "
+            "protein_structure_sequences mapping"
+        )
     prepared_rows: List[Dict[str, Any]] = []
     for index, row in enumerate(split_rows):
         target_chembl_id = str(row["target_chembl_id"])
         assay_id = str(row["assay_id"])
+        if use_structure_aware:
+            accession = str(row["protein_accession"])
+            try:
+                protein_text = protein_structure_sequences[accession]
+            except KeyError as exc:
+                raise KeyError(
+                    "No SaProt structure-aware sequence for protein_accession "
+                    f"{accession!r} (row={index}). The structure table must "
+                    "cover every accession in the split, including targets "
+                    "with no AlphaFold model - those get an all-'#' sequence. "
+                    "Rebuild it with prepare_saprot_structure_sequences.py."
+                ) from exc
+        else:
+            protein_text = str(row["protein_sequence"])
         pchembl_value = float(row["pchembl_value"])
         binary_label = int(row["binary_label"])
         expected_label = int(pchembl_value >= activity_threshold)
@@ -250,7 +287,10 @@ def _prepare_split_rows(
                 "example_id": int(index),
                 "group_id": build_group_id(target_chembl_id, assay_id),
                 "target_chembl_id": target_chembl_id,
-                "protein_sequence": str(row["protein_sequence"]),
+                # Holds whatever the protein encoder consumes: plain amino
+                # acids for ESM2, or the SaProt structure-aware string. The
+                # tokenizer and everything downstream are representation-blind.
+                "protein_sequence": protein_text,
                 "assay_id": assay_id,
                 "compound_id": str(row["compound_id"]),
                 "molecule_text": str(row[molecule_input_column]),
@@ -415,6 +455,17 @@ def prepare_tokenized_split_datasets(
         },
     )
 
+    protein_structure_sequences = None
+    if model_config.protein_input_representation == "structure_aware":
+        if data_config.protein_structure_sequence_path is None:
+            raise ValueError(
+                "protein_input_representation='structure_aware' requires "
+                "data.protein_structure_sequence_path"
+            )
+        protein_structure_sequences = load_structure_sequence_map(
+            data_config.protein_structure_sequence_path
+        )
+
     stats: Dict[str, Tuple[int, int]] = {}
     source_paths = {
         "train": data_config.train_parquet_path,
@@ -430,11 +481,18 @@ def prepare_tokenized_split_datasets(
                 molecule_input_representation=(
                     model_config.molecule_input_representation
                 ),
+                protein_input_representation=(
+                    model_config.protein_input_representation
+                ),
             ),
             activity_threshold=model_config.activity_threshold,
             molecule_input_representation=(
                 model_config.molecule_input_representation
             ),
+            protein_input_representation=(
+                model_config.protein_input_representation
+            ),
+            protein_structure_sequences=protein_structure_sequences,
             enforce_binary_label_threshold=(
                 data_config.enforce_binary_label_threshold
             ),
