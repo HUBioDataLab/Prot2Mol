@@ -4,13 +4,23 @@ from typing import Dict, Optional, Sequence
 
 import torch
 
+SUPPORTED_DECODER_TYPES = {"gpt2", "molgen"}
+
 MODEL_CONFIG_KEYS = (
     "prot_emb_model",
     "protein_model_id",
+    "protein_model_revision",
+    "decoder_type",
     "decoder_model_id",
+    "decoder_model_revision",
+    "n_layer",
+    "n_head",
+    "n_emb",
+    "gpt2_vocab_size",
     "conditioning_dropout",
     "max_mol_len",
     "prot_max_length",
+    "generation_start_mode",
     "train_encoder_model",
     "train_projection_model",
     "train_decoder_model",
@@ -29,7 +39,102 @@ MODEL_CONFIG_KEYS = (
 )
 
 
-def resolve_model_path(model_name: str, models_base: Optional[str] = None, fallback_bases: Optional[Sequence[str]] = None) -> str:
+def infer_decoder_type(config: Dict[str, object]) -> str:
+    """Resolve explicit and historical Prot2Mol decoder configurations.
+
+    Checkpoints written before the MolGen rewrite have GPT-2 architecture fields
+    but no ``decoder_type``. Checkpoints from the MolGen-only period have a
+    ``decoder_model_id`` and none of the GPT-2 fields.
+    """
+
+    explicit = config.get("decoder_type")
+    if explicit is not None:
+        decoder_type = str(explicit).strip().lower()
+        if decoder_type not in SUPPORTED_DECODER_TYPES:
+            raise ValueError(
+                f"Unsupported decoder_type {explicit!r}; expected one of "
+                f"{sorted(SUPPORTED_DECODER_TYPES)}"
+            )
+        return decoder_type
+    if any(key in config for key in ("n_layer", "n_head", "n_emb")):
+        return "gpt2"
+    return "molgen"
+
+
+def prepare_prot2mol_state_dict(
+    state_dict: Dict[str, torch.Tensor],
+    *,
+    decoder_type: str,
+) -> Dict[str, torch.Tensor]:
+    """Migrate only the known structural differences in legacy GPT-2 saves."""
+
+    if decoder_type != "gpt2":
+        return state_dict
+
+    legacy_rotary_keys = [
+        key
+        for key in state_dict
+        if key.startswith("protein_encoder.encoder_model.encoder.layer.")
+        and key.endswith(".attention.self.rotary_embeddings.inv_freq")
+    ]
+    legacy_rotary_value = (
+        state_dict[legacy_rotary_keys[0]] if legacy_rotary_keys else None
+    )
+    migrated: Dict[str, torch.Tensor] = {}
+    for key, value in state_dict.items():
+        if key in {"lm_weight", "pchembl_weight"} or key.startswith("pchembl_head."):
+            continue
+        if legacy_rotary_keys and (
+            key in legacy_rotary_keys
+            or key
+            == "protein_encoder.encoder_model.embeddings.position_embeddings.weight"
+        ):
+            # Older checkpoints persisted an unused learned position table and
+            # one rotary-frequency buffer per ESM layer. Normalize those
+            # identical buffers to one canonical key; the loader adapts that
+            # key to the layout expected by the installed Transformers release.
+            continue
+        if key.startswith("protein_encoder.encoder_model."):
+            key = "protein_encoder.model." + key.removeprefix(
+                "protein_encoder.encoder_model."
+            )
+        migrated[key] = value
+    if legacy_rotary_value is not None:
+        migrated["protein_encoder.model.rotary_embeddings.inv_freq"] = (
+            legacy_rotary_value
+        )
+    return migrated
+
+
+def align_prot2mol_state_dict_to_model(
+    state_dict: Dict[str, torch.Tensor],
+    expected_keys: Sequence[str],
+) -> Dict[str, torch.Tensor]:
+    """Adapt ESM rotary buffers across Transformers state-dict layouts."""
+
+    shared_key = "protein_encoder.model.rotary_embeddings.inv_freq"
+    per_layer_suffix = ".attention.self.rotary_embeddings.inv_freq"
+    per_layer_prefix = "protein_encoder.model.encoder.layer."
+    expected = set(expected_keys)
+    expected_per_layer = sorted(
+        key
+        for key in expected
+        if key.startswith(per_layer_prefix) and key.endswith(per_layer_suffix)
+    )
+    aligned = dict(state_dict)
+    if shared_key in aligned and shared_key not in expected and expected_per_layer:
+        rotary_value = aligned.pop(shared_key)
+        for key in expected_per_layer:
+            aligned[key] = rotary_value
+    return aligned
+
+
+def resolve_model_path(
+    model_name: str,
+    models_base: Optional[str] = None,
+    fallback_bases: Optional[Sequence[str]] = None,
+    revision: Optional[str] = None,
+) -> str:
     """
     Resolve a local HuggingFace cache path for a given model name.
 
@@ -66,6 +171,10 @@ def resolve_model_path(model_name: str, models_base: Optional[str] = None, fallb
         model_dir = os.path.join(base, f"models--{cache_name}")
         snapshots_dir = os.path.join(model_dir, "snapshots")
         if os.path.isdir(snapshots_dir):
+            if revision:
+                pinned_snapshot = os.path.join(snapshots_dir, revision)
+                if os.path.isdir(pinned_snapshot):
+                    return pinned_snapshot
             main_ref = os.path.join(model_dir, "refs", "main")
             if os.path.isfile(main_ref):
                 with open(main_ref, "r", encoding="utf-8") as handle:
@@ -94,6 +203,8 @@ def load_molgen_tokenizer(
     fallback_bases: Optional[Sequence[str]] = None,
     padding_side: str = "right",
     model_id: str = "zjunlp/MolGen-large",
+    revision: Optional[str] = None,
+    local_files_only: bool = False,
 ):
     """Load the tokenizer from the same MolGen checkpoint as the decoder."""
     from transformers import AutoTokenizer
@@ -102,8 +213,16 @@ def load_molgen_tokenizer(
         model_id,
         models_base=models_base,
         fallback_bases=fallback_bases,
+        revision=revision,
     )
-    tokenizer = AutoTokenizer.from_pretrained(model_path)
+    tokenizer_kwargs = {}
+    if revision is not None:
+        tokenizer_kwargs["revision"] = revision
+    if models_base is not None:
+        tokenizer_kwargs["cache_dir"] = models_base
+    if local_files_only:
+        tokenizer_kwargs["local_files_only"] = True
+    tokenizer = AutoTokenizer.from_pretrained(model_path, **tokenizer_kwargs)
     tokenizer.padding_side = padding_side
     return tokenizer
 
@@ -145,7 +264,9 @@ def load_saved_model_config(model_path: str, logger=None) -> Dict[str, object]:
             logger.warning("Ignoring non-mapping config.json at %s", config_path)
         return {}
 
-    return {key: raw_config[key] for key in MODEL_CONFIG_KEYS if key in raw_config}
+    loaded = {key: raw_config[key] for key in MODEL_CONFIG_KEYS if key in raw_config}
+    loaded["decoder_type"] = infer_decoder_type(raw_config)
+    return loaded
 
 
 def save_model_config(output_dir: str, model_config: Dict[str, object], logger=None) -> str:
@@ -186,8 +307,16 @@ def load_prot2mol_inference_model(
     max_mol_len: int,
     prot_max_length: int,
     protein_model_id: Optional[str] = None,
+    protein_model_revision: Optional[str] = None,
+    decoder_type: str = "gpt2",
     decoder_model_id: str = "zjunlp/MolGen-large",
+    decoder_model_revision: Optional[str] = None,
+    n_layer: int = 1,
+    n_head: int = 16,
+    n_emb: Optional[int] = None,
     conditioning_dropout: float = 0.1,
+    models_base: Optional[str] = None,
+    local_files_only: bool = False,
     strict: bool = True,
     allow_strict_fallback: bool = False,
     logger=None,
@@ -206,31 +335,62 @@ def load_prot2mol_inference_model(
     checkpoint_file = _resolve_checkpoint_file(model_path)
     if checkpoint_file.endswith(".safetensors"):
         from safetensors.torch import load_file
-        model_state = load_file(checkpoint_file)
+        model_state = load_file(checkpoint_file, device="cpu")
     else:
-        model_state = torch.load(checkpoint_file, map_location=device)
+        try:
+            model_state = torch.load(
+                checkpoint_file,
+                map_location="cpu",
+                weights_only=True,
+                mmap=True,
+            )
+        except TypeError:  # pragma: no cover - older PyTorch compatibility
+            model_state = torch.load(checkpoint_file, map_location="cpu")
 
     saved_model_config = load_saved_model_config(model_path, logger=logger)
 
     model_config = {
         "prot_emb_model": prot_emb_model,
         "protein_model_id": protein_model_id,
+        "protein_model_revision": protein_model_revision,
+        "decoder_type": decoder_type,
         "decoder_model_id": decoder_model_id,
+        "decoder_model_revision": decoder_model_revision,
+        "n_layer": n_layer,
+        "n_head": n_head,
+        "n_emb": n_emb,
         "conditioning_dropout": conditioning_dropout,
         "max_mol_len": max_mol_len,
         "prot_max_length": prot_max_length,
         "train_encoder_model": False,
         "train_projection_model": False,
         "train_decoder_model": False,
+        "initialize_protein_encoder_from_pretrained": False,
+        "initialize_decoder_from_pretrained": False,
+        "models_base": models_base,
+        "local_files_only": local_files_only,
         "mol_tokenizer": mol_tokenizer,
     }
     model_config.update(saved_model_config)
     model_config["train_encoder_model"] = False
     model_config["train_projection_model"] = False
     model_config["train_decoder_model"] = False
+    model_config["initialize_protein_encoder_from_pretrained"] = False
+    model_config["initialize_decoder_from_pretrained"] = False
+    model_config["models_base"] = models_base
+    model_config["local_files_only"] = local_files_only
     model_config["mol_tokenizer"] = mol_tokenizer
 
+    resolved_decoder_type = infer_decoder_type(model_config)
     model = Prot2MolModel(model_config)
+    model_state = prepare_prot2mol_state_dict(
+        model_state,
+        decoder_type=resolved_decoder_type,
+    )
+    model_state = align_prot2mol_state_dict_to_model(
+        model_state,
+        tuple(model.state_dict()),
+    )
     try:
         model.load_state_dict(model_state, strict=strict)
     except RuntimeError as exc:

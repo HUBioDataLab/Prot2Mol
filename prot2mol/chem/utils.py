@@ -67,6 +67,62 @@ def canonicalize_smiles_list(
     return [value for value in canonical if value] if drop_invalid else canonical
 
 
+def molecular_property_summary(smiles_list: Iterable[object]) -> dict[str, float]:
+    """Summarize QED, synthetic accessibility, logP, and heavy-atom count.
+
+    Invalid inputs are excluded. ``count`` makes the denominator explicit so a
+    caller can distinguish an empty/invalid batch from a real batch whose mean
+    happens to be zero.
+    """
+
+    property_rows = molecular_property_rows(smiles_list)
+    values = {
+        name: [float(row[name]) for row in property_rows if row[name] is not None]
+        for name in ("qed", "sas", "logp", "heavy_atom_count")
+    }
+    summary = {"count": float(len(values["qed"]))}
+    for name, property_values in values.items():
+        array = np.asarray(property_values, dtype=np.float64)
+        summary.update(
+            {
+                f"{name}_mean": float(array.mean()) if len(array) else 0.0,
+                f"{name}_std": float(array.std()) if len(array) else 0.0,
+                f"{name}_min": float(array.min()) if len(array) else 0.0,
+                f"{name}_max": float(array.max()) if len(array) else 0.0,
+            }
+        )
+    return summary
+
+
+def molecular_property_rows(
+    smiles_list: Iterable[object],
+) -> list[dict[str, float | None]]:
+    """Return aligned per-molecule QED, SAS, logP, and heavy-atom values."""
+
+    rows: list[dict[str, float | None]] = []
+    for value in smiles_list:
+        molecule = get_mol(value)
+        if molecule is None:
+            rows.append(
+                {
+                    "qed": None,
+                    "sas": None,
+                    "logp": None,
+                    "heavy_atom_count": None,
+                }
+            )
+        else:
+            rows.append(
+                {
+                    "qed": float(QED.qed(molecule)),
+                    "sas": float(sascorer.calculateScore(molecule)),
+                    "logp": float(Crippen.MolLogP(molecule)),
+                    "heavy_atom_count": float(molecule.GetNumHeavyAtoms()),
+                }
+            )
+    return rows
+
+
 def _reference_smiles(data_source) -> list[str]:
     if data_source is None:
         return []
