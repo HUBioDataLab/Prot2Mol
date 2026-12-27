@@ -135,6 +135,37 @@ def _load_structure_mapping(
     return mapping, resolved_sequence_column
 
 
+def _final_reward_formula(config) -> str:
+    """Describe the reward actually in force, so the manifest cannot mislead."""
+
+    if config.reward_backend == "internal" and config.internal_reward_head == "ranking":
+        term = "sigmoid(ranking_score / internal_ranking_temperature)"
+    else:
+        term = "activity_optimization_reward"
+    if config.property_reward_shaping:
+        term = f"{term} * property_penalty_factor"
+    if config.diversity_reward_shaping:
+        term = (
+            f"{term} * ((1 - diversity_reward_weight) + diversity_reward_weight "
+            "* (1 - weighted_mean_and_nearest_group_tanimoto)); canonical "
+            "duplicates use the configured duplicate penalty factor"
+        )
+    return term
+
+
+def load_internal_reward_config(checkpoint_path: str):
+    """Read an internal reward checkpoint's saved config.
+
+    The RewardModel import is deliberately lazy so prot2mol stays importable
+    without it; keeping this a module-level function also makes the lookup
+    easy to stub in tests.
+    """
+
+    from RewardModel.reward_model.model import load_reward_model_config
+
+    return load_reward_model_config(checkpoint_path)
+
+
 def _looks_like_structure_aware_sequence(value: str) -> bool:
     """Recognize SaProt's residue/3Di paired-token string representation."""
 
@@ -188,8 +219,8 @@ def load_unique_training_proteins(
         and embedded_structure_column not in names
     ):
         raise ValueError(
-            "FusionDTI requires a separate SaProt/Foldseek structure-aware sequence. "
-            f"The random-split train file contains only plain amino-acid sequences. "
+            "This reward model requires a SaProt/Foldseek structure-aware sequence. "
+            "The train file contains only plain amino-acid sequences. "
             "Provide --structure_aware_path with a Parquet mapping containing "
             f"{structure_aware_key_column!r} and one of "
             f"{STRUCTURE_AWARE_COLUMN_CANDIDATES}."
@@ -246,7 +277,8 @@ def load_unique_training_proteins(
         ):
             raise ValueError(
                 f"Protein {protein_id!r} does not contain a SaProt residue/3Di "
-                "paired sequence; refusing to pass a plain sequence to FusionDTI"
+                "paired sequence; refusing to pass a plain sequence to a "
+                "structure-aware reward model"
             )
         if require_structure_aware and reward_sequence[0::2] != sequence:
             raise ValueError(
@@ -281,30 +313,54 @@ def load_unique_training_proteins(
 
 
 def load_active_references(
-    validation_parquet_path: str | Path,
+    reference_parquet_paths: str | Path | Sequence[str | Path],
     *,
     protein_sequence_column: str = "protein_sequence",
     smiles_column: str = "smiles",
     label_column: str = "binary_label",
 ) -> dict[str, tuple[str, ...]]:
-    """Collect unique validation actives per protein for target-conditional FCD."""
+    """Collect unique held-out actives per protein for target-conditional FCD.
 
-    path = Path(validation_parquet_path).expanduser().resolve()
-    if not path.is_file():
-        raise FileNotFoundError(f"Random-split validation Parquet not found: {path}")
-    names = _schema_names(path)
+    Several parquets may be given; their actives are unioned per protein on
+    canonical SMILES. FCD and the reference-similarity metrics are reported
+    only, never used for the reward or for selecting a checkpoint, so held-out
+    files may be pooled to make the distance estimate less sample-starved.
+    """
+
+    if isinstance(reference_parquet_paths, (str, Path)):
+        requested: list[str | Path] = [reference_parquet_paths]
+    else:
+        requested = list(reference_parquet_paths)
+    if not requested:
+        raise ValueError("At least one reference Parquet is required")
     columns = (protein_sequence_column, smiles_column, label_column)
-    missing = sorted(set(columns).difference(names))
-    if missing:
-        raise ValueError(f"Validation Parquet lacks required columns: {missing}")
     references: dict[str, set[str]] = {}
-    for row in _iter_parquet_rows(path, columns):
-        if int(row[label_column] or 0) != 1:
-            continue
-        sequence = str(row[protein_sequence_column] or "").strip().upper()
-        smiles = canonic_smiles(row[smiles_column])
-        if sequence and smiles:
-            references.setdefault(sequence, set()).add(smiles)
+    resolved: list[Path] = []
+    for entry in requested:
+        path = Path(entry).expanduser().resolve()
+        if path in resolved:
+            raise ValueError(f"Reference Parquet given twice: {path}")
+        if not path.is_file():
+            raise FileNotFoundError(f"Reference Parquet not found: {path}")
+        names = _schema_names(path)
+        missing = sorted(set(columns).difference(names))
+        if missing:
+            raise ValueError(
+                f"Reference Parquet {path} lacks required columns: {missing}"
+            )
+        resolved.append(path)
+        for row in _iter_parquet_rows(path, columns):
+            if int(row[label_column] or 0) != 1:
+                continue
+            sequence = str(row[protein_sequence_column] or "").strip().upper()
+            smiles = canonic_smiles(row[smiles_column])
+            if sequence and smiles:
+                references.setdefault(sequence, set()).add(smiles)
+    LOGGER.info(
+        "Pooled FCD reference actives from %d file(s): %s",
+        len(resolved),
+        ", ".join(path.name for path in resolved),
+    )
     return {
         sequence: tuple(sorted(smiles))
         for sequence, smiles in references.items()
@@ -662,11 +718,51 @@ class GRPOTrainingRun:
         self.molecule_tokenizer = None
         self.protein_tokenizer = None
         self._fcd = None
+        self._requires_structure_aware: bool | None = None
         self.start_epoch = 0
         self.start_index = 0
         self.proteins_seen = 0
         self.wandb_run = None
         self._saved_checkpoints: set[Path] = set()
+
+    def _reward_requires_structure_aware(self) -> bool:
+        """Decide from the reward model itself, never from the backend name.
+
+        FusionDTI always consumes SaProt residue/3Di tokens. The internal
+        backend depends on the checkpoint: a SaProt reward model needs the
+        paired sequence, and feeding it a plain one does not raise - the
+        tokenizer accepts it - so the choice has to come from the saved
+        config.
+        """
+
+        if self._requires_structure_aware is not None:
+            return self._requires_structure_aware
+        if self.config.reward_backend == "fusiondti":
+            self._requires_structure_aware = True
+            return True
+        reward_config = load_internal_reward_config(
+            str(
+                Path(self.config.internal_reward_model_path)
+                .expanduser()
+                .resolve()
+            )
+        )
+        representation = getattr(
+            reward_config, "protein_input_representation", "sequence"
+        )
+        if representation not in {"sequence", "structure_aware"}:
+            raise ValueError(
+                "Internal reward model declares an unknown protein input "
+                f"representation: {representation!r}"
+            )
+        self._requires_structure_aware = representation == "structure_aware"
+        LOGGER.info(
+            "Internal reward model protein representation: %s (structure-aware "
+            "sequences %s)",
+            representation,
+            "required" if self._requires_structure_aware else "not used",
+        )
+        return self._requires_structure_aware
 
     def _load_data(self) -> None:
         required_protein_ids = (
@@ -681,16 +777,17 @@ class GRPOTrainingRun:
             protein_sequence_column=self.config.protein_sequence_column,
             structure_aware_path=(
                 self.config.structure_aware_path
-                if self.config.reward_backend == "fusiondti"
+                if self._reward_requires_structure_aware()
                 else None
             ),
             structure_aware_key_column=self.config.structure_aware_key_column,
             structure_aware_sequence_column=self.config.structure_aware_sequence_column,
             required_protein_ids=required_protein_ids,
-            require_structure_aware=self.config.reward_backend == "fusiondti",
+            require_structure_aware=self._reward_requires_structure_aware(),
         )
         references = load_active_references(
-            self.config.validation_parquet_path,
+            [self.config.validation_parquet_path]
+            + list(self.config.reference_parquet_paths or []),
             protein_sequence_column=self.config.protein_sequence_column,
             smiles_column=self.config.smiles_column,
             label_column=self.config.label_column,
@@ -747,13 +844,13 @@ class GRPOTrainingRun:
                 "protein_sequence": target.protein.protein_sequence,
                 "structure_aware_sequence": (
                     target.protein.reward_protein_sequence
-                    if self.config.reward_backend == "fusiondti"
+                    if self._reward_requires_structure_aware()
                     else None
                 ),
                 "reward_protein_sequence": target.protein.reward_protein_sequence,
                 "reward_protein_representation": (
                     "structure_aware"
-                    if self.config.reward_backend == "fusiondti"
+                    if self._reward_requires_structure_aware()
                     else "sequence"
                 ),
                 "protein_length": len(target.protein.protein_sequence),
@@ -796,6 +893,15 @@ class GRPOTrainingRun:
             "reward_max_protein_residues": self.config.reward_protein_max_residues,
             "reward_backend": self.config.reward_backend,
             "internal_reward_model_path": self.config.internal_reward_model_path,
+            "internal_reward_head": self.config.internal_reward_head,
+            "internal_ranking_temperature": (
+                self.config.internal_ranking_temperature
+            ),
+            "reward_protein_representation": (
+                "structure_aware"
+                if self._reward_requires_structure_aware()
+                else "sequence"
+            ),
             "activity_probability_threshold": (
                 self.config.activity_probability_threshold
             ),
@@ -840,12 +946,15 @@ class GRPOTrainingRun:
             ),
             "diversity_morgan_radius": self.config.diversity_morgan_radius,
             "diversity_morgan_bits": self.config.diversity_morgan_bits,
-            "final_reward_formula": (
-                "property_shaped_reward * ((1 - diversity_reward_weight) + "
-                "diversity_reward_weight * (1 - weighted_mean_and_nearest_"
-                "group_tanimoto)); canonical duplicates use the configured "
-                "duplicate penalty factor"
+            "activity_reward_formula": (
+                "sigmoid(ranking_score / internal_ranking_temperature)"
+                if (
+                    self.config.reward_backend == "internal"
+                    and self.config.internal_reward_head == "ranking"
+                )
+                else "activity_probability"
             ),
+            "final_reward_formula": _final_reward_formula(self.config),
         }
         (self.output_dir / "cohort.json").write_text(
             json.dumps(manifest, indent=2, sort_keys=True),
@@ -929,6 +1038,8 @@ class GRPOTrainingRun:
                 self.config.internal_reward_model_path,
                 device=self.device,
                 batch_size=self.config.reward_batch_size,
+                reward_head=self.config.internal_reward_head,
+                ranking_temperature=self.config.internal_ranking_temperature,
             )
         self.reward_scorer = (
             TargetPropertyShapedActivityScorer(
@@ -1291,7 +1402,7 @@ class GRPOTrainingRun:
                 "source_unique_proteins": self.source_unique_protein_count,
                 "evaluation_proteins": len(self.evaluation_targets),
                 "reward_requires_structure_aware_sequence": (
-                    self.config.reward_backend == "fusiondti"
+                    self._reward_requires_structure_aware()
                 ),
                 "reward_requires_eos": True,
             }
@@ -1458,6 +1569,8 @@ class GRPOTrainingRun:
             "qed_violation",
             "heavy_atom_count",
             "property_shaped_reward",
+            "ranking_score",
+            "reward_model_score",
         )
         diagnostics = {
             name: np.zeros(len(selfies), dtype=np.float32)
@@ -1620,6 +1733,28 @@ class GRPOTrainingRun:
             "reward_mean": float(rewards.mean()),
             "valid_reward_mean": (
                 float(rewards[valid_indices].mean()) if valid_indices else 0.0
+            ),
+            # Saturation watch: if the reward model's own score stops varying
+            # within a group, the gradient is no longer coming from it.
+            "reward_model_score_mean": (
+                float(diagnostics["reward_model_score"][valid_indices].mean())
+                if valid_indices
+                else 0.0
+            ),
+            "reward_model_score_std": (
+                float(diagnostics["reward_model_score"][valid_indices].std())
+                if len(valid_indices) > 1
+                else 0.0
+            ),
+            "ranking_score_mean": (
+                float(diagnostics["ranking_score"][valid_indices].mean())
+                if valid_indices
+                else 0.0
+            ),
+            "ranking_score_std": (
+                float(diagnostics["ranking_score"][valid_indices].std())
+                if len(valid_indices) > 1
+                else 0.0
             ),
             "property_shaped_reward_mean": float(property_rewards.mean()),
             "valid_property_shaped_reward_mean": (
@@ -2087,6 +2222,14 @@ class GRPOTrainingRun:
             ),
             "eval/reward_mean_macro": self._macro(rows, "reward_mean"),
             "eval/valid_reward_mean_macro": self._macro(rows, "valid_reward_mean"),
+            "eval/reward_model_score_mean_macro": self._macro(
+                rows, "reward_model_score_mean"
+            ),
+            "eval/reward_model_score_std_macro": self._macro(
+                rows, "reward_model_score_std"
+            ),
+            "eval/ranking_score_mean_macro": self._macro(rows, "ranking_score_mean"),
+            "eval/ranking_score_std_macro": self._macro(rows, "ranking_score_std"),
             "eval/property_shaped_reward_mean_macro": self._macro(
                 rows,
                 "property_shaped_reward_mean",
@@ -2275,6 +2418,10 @@ class GRPOTrainingRun:
                 "reference_scaffold_comparable_fraction",
                 "reward_mean",
                 "valid_reward_mean",
+                "reward_model_score_mean",
+                "reward_model_score_std",
+                "ranking_score_mean",
+                "ranking_score_std",
                 "property_shaped_reward_mean",
                 "valid_property_shaped_reward_mean",
                 "activity_probability_mean",
@@ -2582,6 +2729,16 @@ def parse_arguments(argv: Sequence[str] | None = None) -> argparse.Namespace:
     data = parser.add_argument_group("Random-assay data")
     data.add_argument("--train_parquet_path", required=True)
     data.add_argument("--validation_parquet_path", required=True)
+    data.add_argument(
+        "--reference_parquet_paths",
+        nargs="*",
+        default=[],
+        help=(
+            "Extra held-out Parquets whose actives are pooled with the "
+            "validation actives to form the FCD and novelty reference set. "
+            "These never reach the reward or checkpoint selection"
+        ),
+    )
     data.add_argument("--protein_id_column", default="protein_accession")
     data.add_argument("--protein_sequence_column", default="protein_sequence")
     data.add_argument("--smiles_column", default="smiles")
@@ -2656,6 +2813,22 @@ def parse_arguments(argv: Sequence[str] | None = None) -> argparse.Namespace:
         default="fusiondti",
     )
     reward.add_argument("--internal_reward_model_path", default=None)
+    reward.add_argument(
+        "--internal_reward_head",
+        choices=["ranking", "activity_probability"],
+        default="activity_probability",
+        help=(
+            "Which head of the internal RewardModel supplies the reward. "
+            "'ranking' squashes the listwise ranking score with a sigmoid; "
+            "'activity_probability' uses the binary classification head"
+        ),
+    )
+    reward.add_argument(
+        "--internal_ranking_temperature",
+        type=float,
+        default=1.0,
+        help="Sigmoid temperature applied to the ranking score",
+    )
     reward.add_argument(
         "--fusiondti_dataset",
         choices=["BindingDB", "Biosnap", "Human"],

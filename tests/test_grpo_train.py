@@ -178,7 +178,7 @@ def test_unique_proteins_require_and_join_structure_aware_sequences(tmp_path):
         grpo_train.ProteinRecord("P1", "AC", "AaCa"),
         grpo_train.ProteinRecord("P2", "GT", "GaTa"),
     ]
-    with pytest.raises(ValueError, match="requires a separate SaProt/Foldseek"):
+    with pytest.raises(ValueError, match="requires a SaProt/Foldseek"):
         grpo_train.load_unique_training_proteins(train)
 
 
@@ -892,6 +892,11 @@ def test_internal_reward_runner_uses_plain_proteins_and_selfies(tmp_path, monkey
         "from_pretrained",
         lambda *args, **kwargs: FakeInternalReward(),
     )
+    monkeypatch.setattr(
+        grpo_train,
+        "load_internal_reward_config",
+        lambda path: SimpleNamespace(protein_input_representation="sequence"),
+    )
     monkeypatch.setattr(grpo_train.wandb, "init", lambda **kwargs: FakeWandbRun())
     monkeypatch.setattr(
         grpo_train.wandb,
@@ -993,3 +998,185 @@ def test_internal_reward_cli_contract_requires_checkpoint(tmp_path):
                 "1.0",
             ]
         )
+
+
+def test_internal_saprot_reward_runner_receives_structure_aware_proteins(
+    tmp_path,
+    monkeypatch,
+):
+    """A SaProt reward checkpoint must get residue/3Di tokens, not plain ones.
+
+    This is the silent failure mode worth a regression test: SaProt's tokenizer
+    accepts a plain amino-acid string without complaint, so the run would
+    finish and only the numbers would be wrong.
+    """
+
+    train, validation, structures = _write_random_split(tmp_path)
+    generator = tmp_path / "generator"
+    generator.mkdir()
+    reward_checkpoint = tmp_path / "reward"
+    reward_checkpoint.mkdir()
+    output = tmp_path / "internal-saprot"
+    policy, molecule_tokenizer = _tiny_policy(monkeypatch)
+
+    seen: list[list[str]] = []
+
+    class RecordingReward(FakeInternalReward):
+        protein_representation = "structure_aware"
+
+        def forward(self, proteins, molecules):
+            seen.append(list(proteins))
+            assert all(value.startswith("[") for value in molecules)
+            return torch.tensor(
+                [0.4 + 0.05 * len(value) for value in molecules]
+            ).clamp(0.0, 1.0)
+
+    monkeypatch.setattr(
+        grpo_train,
+        "load_molgen_tokenizer",
+        lambda **kwargs: molecule_tokenizer,
+    )
+    monkeypatch.setattr(
+        grpo_train,
+        "get_protein_tokenizer",
+        lambda *args, **kwargs: ProteinTokenizer(),
+    )
+    monkeypatch.setattr(
+        grpo_train,
+        "load_prot2mol_inference_model",
+        lambda **kwargs: policy,
+    )
+    monkeypatch.setattr(
+        grpo_train.InternalRewardModelActivityScorer,
+        "from_pretrained",
+        lambda *args, **kwargs: RecordingReward(),
+    )
+    monkeypatch.setattr(
+        grpo_train,
+        "load_internal_reward_config",
+        lambda path: SimpleNamespace(
+            protein_input_representation="structure_aware"
+        ),
+    )
+    monkeypatch.setattr(grpo_train.wandb, "init", lambda **kwargs: FakeWandbRun())
+    monkeypatch.setattr(
+        grpo_train.wandb,
+        "Table",
+        lambda **kwargs: SimpleNamespace(**kwargs),
+    )
+    config = grpo_train.parse_arguments(
+        [
+            "--train_parquet_path",
+            str(train),
+            "--validation_parquet_path",
+            str(validation),
+            "--structure_aware_path",
+            str(structures),
+            "--generator_checkpoint",
+            str(generator),
+            "--reward_backend",
+            "internal",
+            "--internal_reward_model_path",
+            str(reward_checkpoint),
+            "--internal_reward_head",
+            "ranking",
+            "--output_dir",
+            str(output),
+            "--device",
+            "cpu",
+            "--precision",
+            "fp32",
+            "--max_mol_len",
+            "5",
+            "--prot_max_length",
+            "4",
+            "--n_layer",
+            "1",
+            "--n_head",
+            "2",
+            "--n_emb",
+            "8",
+            "--evaluation_only",
+            "--no-train_on_evaluation_panel_only",
+            "--eval_proteins",
+            "1",
+            "--eval_samples_per_protein",
+            "8",
+            "--min_fcd_reference_actives",
+            "2",
+            "--eval_steps",
+            "0",
+            "--save_steps",
+            "0",
+            "--no-save_final_artifacts",
+            "--wandb_mode",
+            "disabled",
+        ]
+    )
+    runner = grpo_train.GRPOTrainingRun(config)
+    runner._fcd = lambda ref, gen: float(len(ref) + len(gen))
+
+    runner.run()
+
+    cohort = pd.read_parquet(output / "cohort.parquet")
+    assert cohort["reward_protein_representation"].tolist() == ["structure_aware"]
+    assert cohort["reward_protein_sequence"].tolist() == ["AaCa"]
+    assert cohort["structure_aware_sequence"].tolist() == ["AaCa"]
+    # The policy still sees the plain sequence; only the reward model is paired.
+    assert cohort["protein_sequence"].tolist() == ["AC"]
+    assert seen, "the reward model was never called"
+    assert {value for batch in seen for value in batch} == {"AaCa"}
+
+
+def test_structure_aware_requirement_comes_from_the_checkpoint(tmp_path, monkeypatch):
+    train, validation, _ = _write_random_split(tmp_path)
+    config = grpo_train.parse_arguments(
+        [
+            "--train_parquet_path",
+            str(train),
+            "--validation_parquet_path",
+            str(validation),
+            "--generator_checkpoint",
+            str(tmp_path / "generator"),
+            "--reward_backend",
+            "internal",
+            "--internal_reward_model_path",
+            str(tmp_path / "reward"),
+            "--output_dir",
+            str(tmp_path / "out"),
+        ]
+    )
+    runner = grpo_train.GRPOTrainingRun.__new__(grpo_train.GRPOTrainingRun)
+    runner.config = config
+    runner._requires_structure_aware = None
+
+    monkeypatch.setattr(
+        grpo_train,
+        "load_internal_reward_config",
+        lambda path: SimpleNamespace(protein_input_representation="structure_aware"),
+    )
+    assert runner._reward_requires_structure_aware() is True
+    # The answer is cached, so the checkpoint config is read once per run.
+    monkeypatch.setattr(
+        grpo_train,
+        "load_internal_reward_config",
+        lambda path: pytest.fail("reward config read twice"),
+    )
+    assert runner._reward_requires_structure_aware() is True
+
+    runner._requires_structure_aware = None
+    monkeypatch.setattr(
+        grpo_train,
+        "load_internal_reward_config",
+        lambda path: SimpleNamespace(protein_input_representation="sequence"),
+    )
+    assert runner._reward_requires_structure_aware() is False
+
+    runner._requires_structure_aware = None
+    monkeypatch.setattr(
+        grpo_train,
+        "load_internal_reward_config",
+        lambda path: SimpleNamespace(protein_input_representation="pdb"),
+    )
+    with pytest.raises(ValueError, match="unknown protein input"):
+        runner._reward_requires_structure_aware()

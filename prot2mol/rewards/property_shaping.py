@@ -141,6 +141,7 @@ class TargetPropertyShapedActivityScorer(nn.Module):
             "smiles",
         )
         self._last_diagnostics: dict[str, torch.Tensor] = {}
+        self._last_valid_indices: list[int] | None = None
         self.requires_grad_(False)
         self.eval()
 
@@ -150,12 +151,40 @@ class TargetPropertyShapedActivityScorer(nn.Module):
         return self
 
     def last_diagnostics(self) -> dict[str, torch.Tensor]:
-        """Return detached per-sample components from the immediately prior call."""
+        """Return detached per-sample components from the immediately prior call.
 
-        return {
+        The wrapped scorer's own diagnostics are forwarded first, so a caller
+        still sees the raw reward-model outputs; this wrapper's keys win on a
+        clash because they describe the reward actually returned. Diagnostics
+        are padded back to the full batch, since the inner scorer only sees
+        molecules whose properties could be computed.
+        """
+
+        shaped = {
             name: values.detach().float().cpu().clone()
             for name, values in self._last_diagnostics.items()
         }
+        inner_provider = getattr(self.activity_scorer, "last_diagnostics", None)
+        if not callable(inner_provider):
+            return shaped
+        size = len(next(iter(shaped.values()))) if shaped else 0
+        inner: dict[str, torch.Tensor] = {}
+        for name, values in inner_provider().items():
+            if name in shaped:
+                continue
+            tensor = torch.as_tensor(values, dtype=torch.float32).reshape(-1).cpu()
+            if size and tensor.numel() != size:
+                padded = torch.zeros(size, dtype=torch.float32)
+                if self._last_valid_indices is not None and tensor.numel() == len(
+                    self._last_valid_indices
+                ):
+                    padded[torch.as_tensor(self._last_valid_indices)] = tensor
+                else:
+                    continue
+                tensor = padded
+            inner[name] = tensor
+        inner.update(shaped)
+        return inner
 
     def _smiles(self, molecule_sequences: Sequence[str]) -> list[str]:
         if self.molecule_representation == "smiles":
@@ -200,6 +229,7 @@ class TargetPropertyShapedActivityScorer(nn.Module):
             for row in properties
         ]
         valid_indices = [index for index, valid in enumerate(property_valid) if valid]
+        self._last_valid_indices = list(valid_indices)
         activity = torch.zeros(len(protein_sequences), dtype=torch.float32)
         if valid_indices:
             with torch.inference_mode():

@@ -19,6 +19,8 @@ PATH_CONFIG_KEYS = {
     "generator_checkpoint",
     "output_dir",
     "fcd_model_path",
+    "internal_reward_model_path",
+    "reference_parquet_paths",
 }
 
 
@@ -75,10 +77,19 @@ def parse_args_with_config(parser: argparse.ArgumentParser, section: Optional[st
     if pre_args.config:
         config_values = load_yaml_config(pre_args.config, section=section)
         config_dir = os.path.dirname(os.path.abspath(pre_args.config))
+        def _resolve_path(value):
+            if isinstance(value, str) and value and not os.path.isabs(value):
+                return os.path.normpath(os.path.join(config_dir, value))
+            return value
+
         for key in PATH_CONFIG_KEYS.intersection(config_values):
             value = config_values[key]
-            if isinstance(value, str) and value and not os.path.isabs(value):
-                config_values[key] = os.path.normpath(os.path.join(config_dir, value))
+            if isinstance(value, (list, tuple)):
+                # List-valued path keys resolve element by element, otherwise a
+                # relative entry would silently be read against the process CWD.
+                config_values[key] = [_resolve_path(entry) for entry in value]
+            else:
+                config_values[key] = _resolve_path(value)
 
         valid_keys = {action.dest for action in parser._actions}
         unknown_keys = sorted(k for k in config_values.keys() if k not in valid_keys)
